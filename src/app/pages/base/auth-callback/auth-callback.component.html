@@ -1,0 +1,42 @@
+@if (errorMessage) {
+  <div class="flex justify-center items-center text-center p-4">
+    <!-- Error State -->
+    <div class="max-w-md w-full mx-4">
+      <div class="bg-red-50 border border-red-200 rounded-lg p-8 shadow-lg">
+        <div
+          class="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full"
+        >
+          <!-- Error Icon -->
+          <svg
+            class="w-8 h-8 text-red-600"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"
+            ></path>
+          </svg>
+        </div>
+
+        <h2 class="text-xl font-semibold text-gray-900 mb-3">
+          Authentication Error
+        </h2>
+
+        <p class="text-gray-600 mb-6 leading-relaxed">
+          {{ errorMessage }}
+        </p>
+
+        <button
+          (click)="goToLogin()"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+  </div>
+}

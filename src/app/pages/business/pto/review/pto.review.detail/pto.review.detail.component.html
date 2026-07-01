@@ -1,0 +1,653 @@
+<main class="p-4 md:p-6 bg-lt-layer-100 dark:bg-dk-layer-100">
+  <div class="max-w-7xl mx-auto">
+    <!-- Back Button -->
+    <button
+      (click)="navigateBack()"
+      class="flex flex-row items-center gap-2 text-sm bg-lt-layer-200 dark:bg-dk-layer-200 py-2 px-3 rounded text-lt-txt-muted dark:text-dk-txt-muted hover:text-lt-txt dark:hover:text-dk-txt mb-4 transition-colors"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="w-4 h-4 mb-0.5"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      Back to Reviews
+    </button>
+
+    <!-- Header Card with Actions -->
+    <div
+      class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-6 mb-6"
+    >
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+            <h1 class="text-2xl font-medium text-lt-txt dark:text-dk-txt">
+              Review Time Off Request
+            </h1>
+            <span
+              class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium"
+              [ngClass]="{
+                'bg-success/20 text-lt-success-muted dark:text-dk-success-muted border border-success/30':
+                  request().status === 'approved',
+                'bg-caution/20 text-lt-txt-muted dark:text-dk-txt-muted border border-caution/30':
+                  request().status === 'submitted',
+                'bg-warning/20 text-lt-warning-muted dark:text-dk-warning-muted border border-warning/30':
+                  request().status === 'denied',
+              }"
+            >
+              {{ request().status.toUpperCase() }}
+            </span>
+          </div>
+
+          <div
+            class="flex flex-col gap-1 text-sm text-lt-txt-muted dark:text-dk-txt-muted"
+          >
+            <p class="flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-4 h-4"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Employee:
+              <span class="font-medium text-lt-txt dark:text-dk-txt">{{
+                employeeName()
+              }}</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-4 h-4"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Submitted {{ request().created_at | date: "MMM d, yyyy" }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons (Only show if status is Submitted) -->
+      @if (request().status === "submitted") {
+        <div
+          class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-lt-layer-300 dark:border-dk-layer-300"
+        >
+          @if (!_confirmDenial) {
+            @if (!_confirmApproval) {
+              <button
+                (click)="this._confirmApproval = true"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 transition-all shadow-sm hover:shadow-md cursor-pointer"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-5 h-5"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Approve Request
+              </button>
+            } @else {
+              <div class="flex flex-col items-center gap-2">
+                <button
+                  (click)="approveRequest()"
+                  class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 transition-all shadow-sm hover:shadow-md cursor-pointer"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Confirm Approval?
+                </button>
+                <button
+                  (click)="this._confirmApproval = false"
+                  class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-layer-300 dark:bg-dk-layer-300 transition-all shadow-sm hover:shadow-md cursor-pointer"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Cancel
+                </button>
+              </div>
+            }
+          }
+          @if (!_confirmApproval) {
+            @if (!_confirmDenial) {
+              <button
+                (click)="this._confirmDenial = true"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-warning-muted dark:bg-dk-warning-muted hover:bg-lt-warning-muted/90 dark:hover:bg-dk-warning-muted/90 transition-all shadow-sm hover:shadow-md"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-5 h-5"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Deny Request
+              </button>
+            } @else {
+              <div class="flex flex-col items-center gap-2">
+                <textarea
+                  [(ngModel)]="_denialReason"
+                  rows="4"
+                  class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
+                  placeholder="Add reason for denial..."
+                ></textarea>
+
+                <button
+                  (click)="denyRequest()"
+                  [disabled]="this._denialReason === ''"
+                  class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium disabled:bg-lt-success-muted/50 dark:disabled:bg-dk-success-muted/50 disabled:cursor-not-allowed text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 transition-all shadow-sm hover:shadow-md cursor-pointer"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Confirm Denial?
+                </button>
+                <button
+                  (click)="this._confirmDenial = false"
+                  class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-layer-300 dark:bg-dk-layer-300 transition-all shadow-sm hover:shadow-md cursor-pointer"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-5 h-5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Cancel
+                </button>
+              </div>
+            }
+          }
+          @if (!_confirmApproval && !_confirmDenial) {
+            <div class="w-full md:w-fit flex flex-row justify-center">
+              <button
+                (click)="toggleEditMode()"
+                class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-lt-txt dark:text-dk-txt bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 border border-lt-layer-400 dark:border-dk-layer-400 transition-all"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-4 h-4"
+                >
+                  <path
+                    d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                  />
+                </svg>
+                Modify Request
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (!isEditMode()) {
+      <!-- View Mode -->
+      <div class="flex flex-col gap-4">
+        <!-- Date Range Card -->
+        <div
+          class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden"
+        >
+          <div
+            class="flex flex-row gap-2 bg-lt-layer-300 dark:bg-dk-layer-300 border-b border-lt-layer-300 dark:border-dk-layer-300 p-4"
+          >
+            <div class="p-2 rounded bg-lt-layer-400 dark:bg-dk-layer-400">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-5 h-5 text-primary"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h2
+              class="text-sm font-medium text-lt-txt dark:text-dk-txt uppercase tracking-wide flex items-center gap-2"
+            >
+              Requested Time Off Period
+            </h2>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between">
+              <div class="text-center flex-1">
+                <p
+                  class="text-xs text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wide font-medium mb-2"
+                >
+                  Start Date
+                </p>
+                <p class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+                  {{ request().start_date | date: "MMM d" }}
+                </p>
+                <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+                  {{ request().start_date | date: "yyyy" }}
+                </p>
+              </div>
+
+              <div class="px-6">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-8 h-8 text-lt-txt-muted dark:text-dk-txt-muted"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M16.72 7.72a.75.75 0 0 1 1.06 0l3.75 3.75a.75.75 0 0 1 0 1.06l-3.75 3.75a.75.75 0 1 1-1.06-1.06l2.47-2.47H3a.75.75 0 0 1 0-1.5h16.19l-2.47-2.47a.75.75 0 0 1 0-1.06Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+
+              <div class="text-center flex-1">
+                <p
+                  class="text-xs text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wide font-medium mb-2"
+                >
+                  End Date
+                </p>
+                <p class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+                  {{ request().end_date | date: "MMM d" }}
+                </p>
+                <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+                  {{ request().end_date | date: "yyyy" }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Category -->
+          <div
+            class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-5"
+          >
+            <p
+              class="text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted mb-2 uppercase tracking-wide"
+            >
+              Category
+            </p>
+            <p class="text-lg font-medium text-lt-txt dark:text-dk-txt">
+              {{ request().category.name }}
+            </p>
+          </div>
+
+          <!-- Hours Requested -->
+          <div
+            class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-5"
+          >
+            <p
+              class="text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted mb-2 uppercase tracking-wide"
+            >
+              Hours Requested
+            </p>
+            <p class="text-lg font-medium text-lt-txt dark:text-dk-txt">
+              {{ request().hours_requested }}
+              <span
+                class="text-sm text-lt-txt-muted dark:text-dk-txt-muted font-normal"
+                >hours</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <!-- Employee Notes -->
+        @if (request().notes) {
+          <div
+            class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-5"
+          >
+            <div class="flex items-center gap-2 mb-3">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-5 h-5 text-lt-txt-muted dark:text-dk-txt-muted"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 4.133a.75.75 0 0 1-1.248 0l-2.755-4.133a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <h3
+                class="text-sm font-medium text-lt-txt dark:text-dk-txt uppercase tracking-wide"
+              >
+                Employee Notes
+              </h3>
+            </div>
+            <p class="text-sm text-lt-txt dark:text-dk-txt whitespace-pre-wrap">
+              {{ request().notes }}
+            </p>
+          </div>
+        }
+
+        <!-- Supervisor Notes Section -->
+        <div
+          class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-5"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="w-5 h-5 text-secondary"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <h3
+                class="text-sm font-medium text-lt-txt dark:text-dk-txt uppercase tracking-wide"
+              >
+                Supervisor Notes
+              </h3>
+            </div>
+            @if (!isEditingNotes() && !request().supervisor_notes) {
+              <button
+                (click)="isEditingNotes.set(true)"
+                class="text-xs text-primary hover:text-primary/80 font-medium"
+              >
+                Add Notes
+              </button>
+            }
+          </div>
+
+          @if (!isEditingNotes()) {
+            @if (request().supervisor_notes) {
+              <div class="group relative">
+                <p
+                  class="text-sm text-lt-txt dark:text-dk-txt whitespace-pre-wrap"
+                >
+                  {{ request().supervisor_notes }}
+                </p>
+                <button
+                  (click)="isEditingNotes.set(true)"
+                  class="absolute top-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-lt-layer-300 dark:hover:bg-dk-layer-300 rounded"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4 text-lt-txt-muted dark:text-dk-txt-muted"
+                  >
+                    <path
+                      d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            } @else {
+              <p
+                class="text-sm text-lt-txt-muted dark:text-dk-txt-muted italic"
+              >
+                No supervisor notes added yet.
+              </p>
+            }
+          } @else {
+            <div class="space-y-3">
+              <textarea
+                [(ngModel)]="notesText"
+                rows="4"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
+                placeholder="Add notes for this request..."
+              ></textarea>
+              <div class="flex items-center gap-2">
+                <button
+                  (click)="saveNotes()"
+                  class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 transition-all"
+                >
+                  @if (_loading) {
+                    <div class="flex flex-row gap-2 items-center">
+                      Saving notes...
+                      <div
+                        class="animate-spin h-5 w-5 border-2 border-secondary border-t-transparent rounded-full"
+                      ></div>
+                    </div>
+                  } @else {
+                    Save Notes
+                  }
+                </button>
+                <button
+                  (click)="cancelEditingNotes()"
+                  class="px-4 py-2 rounded-lg text-sm font-medium text-lt-txt dark:text-dk-txt bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 transition-all"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <!-- Edit Mode Form -->
+      <div
+        class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-6"
+      >
+        <h2 class="text-lg font-medium text-lt-txt dark:text-dk-txt mb-6">
+          Modify Request Details
+        </h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-6">
+          <!-- Date Range -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                Start Date <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                formControlName="start_date"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 transition-all"
+                [ngClass]="{
+                  'border-red-500 focus:ring-red-500':
+                    form.get('start_date')?.invalid &&
+                    form.get('start_date')?.touched,
+                  'border-gray-300 dark:border-gray-600 focus:ring-primary': !(
+                    form.get('start_date')?.invalid &&
+                    form.get('start_date')?.touched
+                  ),
+                }"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                End Date <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="date"
+                formControlName="end_date"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 transition-all"
+                [ngClass]="{
+                  'border-red-500 focus:ring-red-500':
+                    form.get('end_date')?.invalid &&
+                    form.get('end_date')?.touched,
+                  'border-gray-300 dark:border-gray-600 focus:ring-primary': !(
+                    form.get('end_date')?.invalid &&
+                    form.get('end_date')?.touched
+                  ),
+                }"
+              />
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label
+              class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+            >
+              Category <span class="text-red-500">*</span>
+            </label>
+            <select
+              formControlName="category_id"
+              class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+            >
+              @for (cat of categories().items; track $index) {
+                <option [value]="cat.id">
+                  {{ cat.name }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- Hours Requested -->
+          <div>
+            <label
+              class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+            >
+              Hours Requested <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="number"
+              formControlName="hours_requested"
+              class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 transition-all"
+              [ngClass]="{
+                'border-red-500 focus:ring-red-500':
+                  form.get('hours_requested')?.invalid &&
+                  form.get('hours_requested')?.touched,
+                'border-gray-300 dark:border-gray-600 focus:ring-primary': !(
+                  form.get('hours_requested')?.invalid &&
+                  form.get('hours_requested')?.touched
+                ),
+              }"
+            />
+          </div>
+
+          <!-- Employee Notes (Read-only) -->
+          @if (request().notes) {
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                Employee Notes
+              </label>
+              <div
+                class="w-full px-4 py-2.5 bg-lt-layer-400 dark:bg-dk-layer-400 text-lt-txt-muted dark:text-dk-txt-muted border border-gray-300 dark:border-gray-600 rounded-lg"
+              >
+                {{ request().notes }}
+              </div>
+            </div>
+          }
+
+          <!-- Supervisor Notes -->
+          <div>
+            <label
+              class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+            >
+              Supervisor Notes
+            </label>
+            <textarea
+              formControlName="supervisor_notes"
+              rows="4"
+              class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
+              placeholder="Add any notes or comments..."
+            ></textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div
+            class="flex items-center justify-end gap-3 pt-4 border-t border-lt-layer-300 dark:border-dk-layer-300"
+          >
+            <button
+              type="button"
+              (click)="toggleEditMode()"
+              class="px-5 py-2.5 rounded-lg text-sm font-medium text-lt-txt dark:text-dk-txt bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 border border-lt-layer-400 dark:border-dk-layer-400 transition-all"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              [disabled]="form.invalid"
+              class="px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md"
+            >
+              @if (_loading) {
+                <div class="flex flex-row gap-2 items-center">
+                  Saving changes...
+                  <div
+                    class="animate-spin h-5 w-5 border-2 border-secondary border-t-transparent rounded-full"
+                  ></div>
+                </div>
+              } @else {
+                Save Changes
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    }
+  </div>
+</main>

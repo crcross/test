@@ -1,0 +1,365 @@
+<!-- Calendar Container -->
+<main class="max-w-7xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="p-4 border-b border-gray-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <svg
+            class="w-6 h-6 text-primary"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <h2 class="text-2xl font-medium text-gray-800">
+            {{ getDateDisplay() }}
+          </h2>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            (click)="navigate(-1)"
+            class="p-2 hover:bg-gray-100 rounded transition"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              ></path>
+            </svg>
+          </button>
+          <button
+            (click)="goToToday()"
+            class="px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition"
+          >
+            Today
+          </button>
+          <button
+            (click)="navigate(1)"
+            class="p-2 hover:bg-gray-100 rounded transition"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        @for (v of ["day", "3day", "week", "month"]; track $index) {
+          <button
+            (click)="changeView(v)"
+            [class]="
+              view === v
+                ? 'px-4 py-2 bg-primary text-white rounded transition'
+                : 'px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded transition'
+            "
+          >
+            {{ v === "3day" ? "3 Day" : (v | titlecase) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Calendar Body -->
+    <div class="p-4 overflow-auto" style="max-height: 70vh">
+      <!-- MONTH VIEW -->
+      @if (view === "month") {
+        <div>
+          <div class="grid grid-cols-7 gap-px bg-gray-200">
+            @for (day of weekDayNames; track $index) {
+              <div
+                class="bg-white p-2 text-center font-medium text-gray-600 text-sm"
+              >
+                {{ day }}
+              </div>
+            }
+            @for (day of monthDays; track $index) {
+              <div
+                [class]="
+                  'bg-white min-h-24 p-2 cursor-pointer hover:bg-gray-50 transition ' +
+                  (!isCurrentMonth(day) ? 'bg-gray-50' : '') +
+                  (isToday(day) ? ' ring-2 ring-secondary' : '')
+                "
+              >
+                <div
+                  [class]="
+                    'text-sm font-medium mb-1 ' +
+                    (isCurrentMonth(day) ? 'text-gray-900' : 'text-gray-400') +
+                    (isToday(day)
+                      ? ' bg-primary text-white rounded-full w-7 h-7 flex items-center justify-center'
+                      : '')
+                  "
+                >
+                  {{ day.getDate() }}
+                </div>
+
+                <div class="space-y-1">
+                  @for (
+                    event of getEventsForDate(day).slice(0, 2);
+                    track $index
+                  ) {
+                    <div
+                      (click)="onEventClick(event)"
+                      [class]="
+                        'text-xs p-1 cursor-pointer hover:opacity-80 transition truncate ' +
+                        getStatusClasses(event.status)
+                      "
+                    >
+                      {{ event.title }}
+                    </div>
+                  }
+                  @if (getEventsForDate(day).length > 2) {
+                    <div class="text-xs text-gray-500 pl-1">
+                      +{{ getEventsForDate(day).length - 2 }} more
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- WEEK VIEW -->
+      @if (view === "week") {
+        <div class="flex">
+          <div class="w-16 flex-shrink-0">
+            <div class="h-12 border-b border-gray-200"></div>
+            @for (hour of hours; track $index) {
+              <div
+                class="h-12 border-b border-gray-100 text-xs text-gray-500 pr-2 text-right pt-1"
+              >
+                {{ formatTime(hour) }}
+              </div>
+            }
+          </div>
+
+          <div class="flex-1 grid grid-cols-7 gap-px bg-gray-200">
+            @for (day of weekDays; track $index) {
+              <div class="bg-white">
+                <div
+                  [class]="
+                    'h-12 border-b border-gray-200 flex flex-col items-center justify-center ' +
+                    (isToday(day) ? 'bg-blue-50' : '')
+                  "
+                >
+                  <div class="text-xs text-gray-500">
+                    {{ day | date: "EEE" }}
+                  </div>
+                  <div
+                    [class]="
+                      'text-lg font-medium ' +
+                      (isToday(day) ? 'text-primary' : '')
+                    "
+                  >
+                    {{ day.getDate() }}
+                  </div>
+                </div>
+
+                <div class="relative">
+                  @for (hour of hours; track $index) {
+                    <div class="h-12 border-b border-gray-50"></div>
+                  }
+                  @for (event of getEventsForDate(day); track $index) {
+                    <div
+                      (click)="onEventClick(event)"
+                      [style.top.px]="getEventPosition(event).top"
+                      [style.height.px]="getEventPosition(event).height"
+                      [class]="
+                        'absolute left-1 right-1 p-1 cursor-pointer hover:opacity-80 transition overflow-hidden z-10 ' +
+                        getStatusClasses(event.status)
+                      "
+                    >
+                      <div class="text-xs font-medium truncate">
+                        {{ event.title }}
+                      </div>
+                      <div class="text-xs truncate">
+                        {{ event.data.category?.name }}
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- 3-DAY VIEW -->
+      @if (view === "3day") {
+        <div class="flex">
+          <div class="w-16 flex-shrink-0">
+            <div class="h-12 border-b border-gray-200"></div>
+            @for (hour of hours; track $index) {
+              <div
+                class="h-12 border-b border-gray-100 text-xs text-gray-500 pr-2 text-right pt-1"
+              >
+                {{ formatTime(hour) }}
+              </div>
+            }
+          </div>
+
+          <div class="flex-1 grid grid-cols-3 gap-px bg-gray-200">
+            @for (day of threeDays; track $index) {
+              <div class="bg-white">
+                <div
+                  [class]="
+                    'h-12 border-b border-gray-200 flex flex-col items-center justify-center ' +
+                    (isToday(day) ? 'bg-blue-50' : '')
+                  "
+                >
+                  <div class="text-xs text-gray-500">
+                    {{ day | date: "EEE" }}
+                  </div>
+                  <div
+                    [class]="
+                      'text-lg font-medium ' +
+                      (isToday(day) ? 'text-primary' : '')
+                    "
+                  >
+                    {{ day.getDate() }}
+                  </div>
+                </div>
+
+                <div class="relative">
+                  @for (hour of hours; track $index) {
+                    <div class="h-12 border-b border-gray-50"></div>
+                  }
+                  @for (event of getEventsForDate(day); track $index) {
+                    <div
+                      (click)="onEventClick(event)"
+                      [style.top.px]="getEventPosition(event).top"
+                      [style.height.px]="getEventPosition(event).height"
+                      [class]="
+                        'absolute left-1 right-1 p-1 cursor-pointer hover:opacity-80 transition overflow-hidden z-10 ' +
+                        getStatusClasses(event.status)
+                      "
+                    >
+                      <div class="text-xs font-medium truncate">
+                        {{ event.title }}
+                      </div>
+                      <div class="text-xs truncate">
+                        {{ event.data.category?.name }}
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- DAY VIEW -->
+      @if (view === "day") {
+        <div class="flex">
+          <div class="w-16 flex-shrink-0">
+            @for (hour of hours; track $index) {
+              <div
+                class="h-16 border-b border-gray-100 text-xs text-gray-500 pr-2 text-right pt-1"
+              >
+                {{ formatTime(hour) }}
+              </div>
+            }
+          </div>
+
+          <div class="flex-1 bg-white relative">
+            @for (hour of hours; track $index) {
+              <div class="h-16 border-b border-gray-50"></div>
+            }
+            @for (event of getEventsForDate(currentDate); track $index) {
+              <div
+                (click)="onEventClick(event)"
+                [style.top.px]="getEventPosition(event).top"
+                [style.height.px]="getEventPosition(event).height"
+                [class]="
+                  'absolute left-2 right-2 p-2 cursor-pointer hover:opacity-80 transition overflow-hidden z-10 ' +
+                  getStatusClasses(event.status)
+                "
+              >
+                <div class="font-medium">{{ event.title }}</div>
+                <div class="text-sm">{{ event.data.category?.name }}</div>
+                <div class="text-xs mt-1 flex items-center gap-1">
+                  <svg
+                    class="w-3 h-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  {{ formatEventTime(event.startDate) }} -
+                  {{ formatEventTime(event.endDate) }}
+                </div>
+                <div class="text-xs">
+                  {{ event.data.hours_requested }} hours
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Legend -->
+    <div class="p-4 border-t border-gray-200 bg-gray-50">
+      <div class="text-sm text-gray-600 flex items-center gap-4 flex-wrap">
+        <span class="font-medium">Legend:</span>
+        <span class="flex items-center gap-2">
+          <span
+            class="w-4 h-4 bg-green-50 border-l-4 border-green-500 rounded"
+          ></span>
+          Approved
+        </span>
+        <span class="flex items-center gap-2">
+          <span
+            class="w-4 h-4 bg-yellow-50 border-l-4 border-yellow-500 rounded"
+          ></span>
+          Pending
+        </span>
+        <span class="flex items-center gap-2">
+          <span
+            class="w-4 h-4 bg-red-50 border-l-4 border-red-500 rounded"
+          ></span>
+          Denied
+        </span>
+        <span class="flex items-center gap-2">
+          <span
+            class="w-4 h-4 bg-blue-50 border-l-4 border-blue-500 rounded"
+          ></span>
+          Needs Revision
+        </span>
+      </div>
+    </div>
+  </div>
+</main>

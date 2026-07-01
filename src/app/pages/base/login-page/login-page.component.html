@@ -1,0 +1,103 @@
+<div
+  class="flex flex-col gap-6 max-w-sm md:max-w-md w-full bg-lt-layer-200 dark:bg-dk-layer-200 text-lt-txt-muted dark:text-dk-txt-muted p-8 rounded-lg shadow-lg mx-auto mt-20 border border-[var(--mat-sys-primary)] relative"
+  style="
+    box-shadow: 
+      0 0 0 1px color-mix(in srgb, var(--mat-sys-primary) 30%, transparent),
+      0 0 12px color-mix(in srgb, var(--mat-sys-primary) 15%, transparent),
+      0 0 40px color-mix(in srgb, var(--mat-sys-primary) 8%, transparent);
+  "
+>
+  <!-- top-left corner accent -->
+  <span class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[var(--mat-sys-primary)] rounded-tl-lg"></span>
+  <!-- top-right corner accent -->
+  <span class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[var(--mat-sys-primary)] rounded-tr-lg"></span>
+  <!-- bottom-left corner accent -->
+  <span class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[var(--mat-sys-primary)] rounded-bl-lg"></span>
+  <!-- bottom-right corner accent -->
+  <span class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[var(--mat-sys-primary)] rounded-br-lg"></span>
+
+  <div class="flex flex-col items-center justify-start gap-4">
+    <app-logo [logoSize]="'medium'" fontSize="medium"></app-logo>
+    <h1
+      class="flex flex-row items-center gap-3 text-2xl font-medium text-lt-txt dark:text-dk-txt mt-2 text-center"
+    >
+      Login
+    </h1>
+    <form
+      [formGroup]="loginFormGroup"
+      (ngSubmit)="loginUser()"
+      class="w-full max-w-sm"
+    >
+      <div class="mb-4">
+        <label
+          for="username"
+          class="block text-sm font-medium text-lt-txt dark:text-dk-txt mb-2"
+        >
+          Email or Username
+        </label>
+        <input
+          id="username"
+          formControlName="username"
+          type="text"
+          required
+          maxlength="50"
+          autocomplete="username"
+          class="w-full px-4 py-3 rounded-lg bg-lt-layer-300 dark:bg-dk-layer-300 border border-lt-txt/20 dark:border-dk-txt/20 text-lt-txt dark:text-dk-txt placeholder:text-lt-txt/50 dark:placeholder:text-dk-txt/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all"
+          placeholder="Enter your email or username"
+        />
+      </div>
+
+      <div class="mb-6">
+        <label
+          for="password"
+          class="block text-sm font-medium text-lt-txt dark:text-dk-txt mb-2"
+        >
+          Password
+        </label>
+        <input
+          id="password"
+          formControlName="password"
+          type="password"
+          required
+          minlength="4"
+          maxlength="50"
+          autocomplete="current-password"
+          class="w-full px-4 py-3 rounded-lg bg-lt-layer-300 dark:bg-dk-layer-300 border border-lt-txt/20 dark:border-dk-txt/20 text-lt-txt dark:text-dk-txt placeholder:text-lt-txt/50 dark:placeholder:text-dk-txt/50 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all"
+          placeholder="Enter your password"
+        />
+        @if (
+          loginFormGroup.get("password")?.hasError("minlength") &&
+          loginFormGroup.get("password")?.touched
+        ) {
+          <p class="text-red-500 text-xs mt-1">
+            Password doesn't meet requirements
+          </p>
+        }
+        @if (
+          loginFormGroup.get("password")?.hasError("required") &&
+          loginFormGroup.get("password")?.touched
+        ) {
+          <p class="text-red-500 text-xs mt-1">Password required</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="w-full group relative px-4 py-3 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+        [disabled]="loginFormGroup.invalid"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- DASH watermark - fixed bottom right, mobile friendly -->
+<div class="fixed bottom-4 right-4 z-50 flex flex-col items-end select-none pointer-events-none">
+  <span class="text-xl sm:text-2xl font-black tracking-[0.25em] text-[var(--mat-sys-primary)] opacity-70">
+    A.P.P. Abbr
+  </span>
+  <span class="text-[8px] sm:text-[10px] uppercase tracking-[0.3em] font-medium opacity-30 text-[var(--mat-sys-on-surface-variant)] text-right leading-tight">
+    App Abbreviation Meaning Goes here(tagline)
+  </span>
+</div>

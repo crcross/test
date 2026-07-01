@@ -1,0 +1,233 @@
+<!-- procurement-products-list.component.html -->
+<div class="w-full flex flex-col gap-4">
+  <!-- Search Bar -->
+  <app-search-bar
+    (searchChange)="onSearch($event)"
+    (perPageChange)="onPerPageChange($event)"
+    (refresh)="onRefresh($event)"
+    [filters]="productFilters()"
+    (filtersChange)="applyFilters($event)"
+  />
+
+  <!-- Product Grid -->
+  @if (products().total > 0) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      @for (product of products().items; track product.id) {
+        <div
+          class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden hover:shadow-md transition-shadow"
+        >
+          <!-- Product Image Placeholder -->
+          <div
+            class="bg-gradient-to-br from-primary/20 to-primary/5 h-48 flex items-center justify-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-16 h-16 text-primary/40"
+            >
+              <path
+                d="M2.25 2.25a.75.75 0 0 0 0 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 0 0-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 0 0 0-1.5H5.378A2.25 2.25 0 0 1 7.5 15h11.218a.75.75 0 0 0 .674-.421 60.358 60.358 0 0 0 2.96-7.228.75.75 0 0 0-.525-.965A60.864 60.864 0 0 0 5.68 4.509l-.232-.867A1.875 1.875 0 0 0 3.636 2.25H2.25ZM3.75 20.25a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM16.5 20.25a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
+              />
+            </svg>
+          </div>
+
+          <!-- Product Info -->
+          <div class="p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <h1
+                  class="text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted"
+                >
+                  {{ product.product_description }}
+                </h1>
+                <p
+                  class="text-xs text-lt-txt-muted dark:text-dk-txt-muted my-1"
+                >
+                  {{ product.category_name }}
+                </p>
+                <h3 class="text-lg font-medium text-lt-txt dark:text-dk-txt">
+                  {{ product.product_code_formatted }}
+                </h3>
+              </div>
+              <span
+                class="inline-flex items-center ml-1 px-2 py-1 rounded text-xs font-medium bg-primary/10 text-primary border border-primary/30"
+              >
+                Brand {{ product.brand_code }}
+              </span>
+            </div>
+
+            <div class="flex items-end justify-between mt-4">
+              <div>
+                <p class="text-2xl font-semibold text-lt-txt dark:text-dk-txt">
+                  ${{ product.product_price?.toFixed(2) }}
+                </p>
+                <p class="text-xs text-lt-txt-muted dark:text-dk-txt-muted">
+                  per unit
+                </p>
+              </div>
+              <button
+                (click)="addToCart(product)"
+                class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-4 h-4"
+                >
+                  <path
+                    d="M2.25 2.25a.75.75 0 0 0 0 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 0 0-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 0 0 0-1.5H5.378A2.25 2.25 0 0 1 7.5 15h11.218a.75.75 0 0 0 .674-.421 60.358 60.358 0 0 0 2.96-7.228.75.75 0 0 0-.525-.965A60.864 60.864 0 0 0 5.68 4.509l-.232-.867A1.875 1.875 0 0 0 3.636 2.25H2.25ZM3.75 20.25a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM16.5 20.25a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"
+                  />
+                </svg>
+                Add
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="col-span-full flex justify-center items-center py-16">
+      <div class="max-w-md w-full">
+        <div
+          class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-2xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden"
+        >
+          <!-- Icon Section with Gradient Background -->
+          <div
+            class="bg-gradient-to-br from-lt-layer-300 to-lt-layer-200 dark:from-dk-layer-300 dark:to-dk-layer-200 p-8 flex justify-center"
+          >
+            <div class="relative">
+              <!-- Background Circle -->
+              <div
+                class="absolute inset-0 bg-primary/10 rounded-full blur-xl"
+              ></div>
+
+              <!-- Icon -->
+              <div
+                class="relative p-6 bg-lt-layer-200 dark:bg-dk-layer-200 rounded-full border-4 border-lt-layer-100 dark:border-dk-layer-100"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-16 h-16 stroke-lt-txt-muted dark:stroke-dk-txt-muted"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Section -->
+          <div class="p-6 text-center space-y-4">
+            <div>
+              <h3
+                class="text-xl font-semibold text-lt-txt dark:text-dk-txt mb-2"
+              >
+                No Products Found
+              </h3>
+              <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+                We couldn't find any products matching your search criteria.
+              </p>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="bg-lt-layer-300 dark:bg-dk-layer-300 rounded-lg p-4">
+              <p
+                class="text-xs font-medium text-lt-txt dark:text-dk-txt mb-2 uppercase tracking-wide"
+              >
+                Try these suggestions:
+              </p>
+              <ul
+                class="text-sm text-lt-txt-muted dark:text-dk-txt-muted space-y-1.5 text-left"
+              >
+                <li class="flex items-start gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4 mt-0.5 text-primary flex-shrink-0"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Check your spelling</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4 mt-0.5 text-primary flex-shrink-0"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Try different or more general keywords</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4 mt-0.5 text-primary flex-shrink-0"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Browse by category instead</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Clear Search Button (optional - only show if there's a search term) -->
+            @if (searchTerm) {
+              <button
+                (click)="onRefresh(true)"
+                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 text-lt-txt dark:text-dk-txt rounded-lg text-sm font-medium transition-colors"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-4 h-4"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Clear Search
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (products().totalPageCount > 1) {
+    <app-paginator
+      [totalPageCount]="products().totalPageCount"
+      [totalRecordCount]="products().total"
+      [pageNumber]="products().page"
+      (pageChange)="pageChange($event)"
+    />
+  }
+</div>

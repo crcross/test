@@ -1,0 +1,88 @@
+.scanner-container {
+  position: relative;
+  width: 100%;
+  height: 300px; /* Adjust for desktop draggable window */
+  overflow: hidden;
+  background: #000;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The "Box" effect */
+.viewfinder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.5); /* Dims the area outside the box */
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Container should grow to fill the draggable window or mobile screen */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewfinder-box {
+  position: absolute;
+  /* This creates the dark 'shroud' around the clear center */
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--mat-sys-primary);
+  border-radius: 8px;
+}
+
+.laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #ef4444; /* red-500 */
+  box-shadow: 0 0 10px #ef4444;
+  animation: scan-move 2s linear infinite;
+}
+
+@keyframes scan-move {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes scanning {
+  0%,
+  100% {
+    top: 5%;
+  }
+  50% {
+    top: 95%;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.animate-scan {
+  animation: scan 2s linear infinite;
+}
+
+.viewfinder-box {
+  /* This creates the 'hole' effect */
+  box-shadow: 0 0 0 100vh rgba(0, 0, 0, 0.6);
+}

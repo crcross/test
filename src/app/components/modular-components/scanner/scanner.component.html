@@ -1,0 +1,21 @@
+<div
+  class="relative w-full h-full bg-black flex items-center justify-center overflow-hidden"
+>
+  <div
+    class="viewfinder-box z-20 pointer-events-none flex items-center justify-center"
+    [class.w-64.h-64]="!isMobile()"
+    [class.w-[280px].h-[280px]]="isMobile()"
+  >
+    <div class="laser z-30"></div>
+
+    <div class="absolute inset-0 border-2 border-white/20 rounded-lg"></div>
+  </div>
+
+  <video
+    #videoPreview
+    autoplay
+    muted
+    playsinline
+    class="min-w-full min-h-full object-cover z-10"
+  ></video>
+</div>

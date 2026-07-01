@@ -1,0 +1,11 @@
+<main *ngIf="employee()" class="h-full p-6">
+  <app-calendar
+    [events]="timeOffRequests"
+    (dateClicked)="onDateClick($event)"
+  />
+</main>
+<main *ngIf="!employee()" class="p-6">
+  <p class="text-center text-sm text-gray-500 dark:text-gray-400 italic my-8">
+    No employee info found. Please contact an administrator of the app.
+  </p>
+</main>

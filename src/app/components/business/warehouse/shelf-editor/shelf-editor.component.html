@@ -1,0 +1,190 @@
+<div class="editor-root">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <app-hot-field
+      class="h-full"
+      [controlName]="'tableView'"
+      [displayField]="''"
+      [formGroup]="this.tableView"
+      [keyField]="'tableView'"
+      [optionsSubscription]="undefined"
+      [propertyType]="'checkbox'"
+      [newForm]="true"
+      [label]="'Table View'"
+      [isTitle]="false"
+      [buttons]="undefined"
+      [forceEdit]="true"
+      [selectionLimit]="0"
+      [hotResultSubscription]="undefined"
+      (valueChange)="undefined"
+      [downloadSub]="undefined"
+      [min]="0"
+      [max]="1"
+    ></app-hot-field>
+  </div>
+
+  @if (tableView.get('tableView')?.value) {
+
+    <!-- YOUR TABLE VIEW GOES HERE -->
+
+  } @else {
+
+    <div class="editor-body">
+
+      <aside class="toolbar">
+
+        <div class="toolbar-section">
+          <div class="editor-breadcrumb">
+            <mat-icon>inbox</mat-icon>
+            <span>{{ shelf?.label }}</span>
+          </div>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <div class="toolbar-section">
+          <button (click)="back()" class="tool-btn primary">
+            <mat-icon>arrow_back</mat-icon>
+            <span>Back</span>
+          </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <div class="toolbar-section">
+          <button
+            (click)="saveLayout()"
+            [disabled]="!isDirty()"
+            class="tool-btn save"
+            [class.saved]="!isDirty()"
+          >
+            <mat-icon>{{ isDirty() ? 'save' : 'check' }}</mat-icon>
+            <span>{{ isDirty() ? 'Save' : 'Saved' }}</span>
+          </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <div class="toolbar-section">
+          <button (click)="addBin()" class="tool-btn primary">
+            <mat-icon>add</mat-icon>
+            <span>Add Bin</span>
+          </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        @if (selectedItem(); as bin) {
+          <div class="toolbar-section">
+
+            <div class="rack-label-row">
+              <mat-icon class="field-icon">label</mat-icon>
+              <input
+                type="text"
+                [value]="bin.label"
+                (input)="updateLabel(t.value)"
+                #t
+                class="tool-input label-input"
+                placeholder="Bin label"
+              />
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <div class="dimension-grid">
+              <div class="dim-field">
+                <span class="dim-label">W</span>
+                <input
+                  type="number"
+                  step="0.5"
+                  [value]="(bin.width || 0) / 20"
+                  (change)="updateWidth(w.value)"
+                  #w
+                  class="tool-input dim-input"
+                />
+                <span class="dim-unit">ft</span>
+              </div>
+              <div class="dim-field">
+                <span class="dim-label">H</span>
+                <input
+                  type="number"
+                  step="0.5"
+                  [value]="(bin.height || 0) / 20"
+                  (change)="updateHeight(h.value)"
+                  #h
+                  class="tool-input dim-input"
+                />
+                <span class="dim-unit">ft</span>
+              </div>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <div class="rack-actions">
+              <button (click)="copySelected()" class="tool-btn ghost" matTooltip="Copy">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+              <button (click)="deleteSelected()" class="tool-btn danger" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        } @else {
+          <div class="toolbar-section empty-state">
+            <mat-icon>touch_app</mat-icon>
+            <span>Select a bin</span>
+          </div>
+        }
+
+        <div class="toolbar-spacer"></div>
+
+        <div class="toolbar-section zoom-controls">
+          <button (click)="zoomIn()" class="tool-btn ghost icon-only" matTooltip="Zoom In">
+            <mat-icon>add</mat-icon>
+          </button>
+          <span class="zoom-label">{{ zoomLevel() }}%</span>
+          <button (click)="zoomOut()" class="tool-btn ghost icon-only" matTooltip="Zoom Out">
+            <mat-icon>remove</mat-icon>
+          </button>
+          <button (click)="zoomToFit(shelf.width, shelf.height)" class="tool-btn ghost icon-only" matTooltip="Fit to Screen">
+            <mat-icon>center_focus_strong</mat-icon>
+          </button>
+        </div>
+
+      </aside>
+
+      <main class="canvas-wrap">
+        <div #container class="canvas-boundary"></div>
+
+        @if (contextMenuVisible()) {
+          <div
+            class="context-menu"
+            [style.top.px]="menuPosition().top"
+            [style.left.px]="menuPosition().left"
+            (click)="$event.stopPropagation()"
+          >
+            <div class="menu-header">
+              {{ selectedItemId() ? 'Bin Actions' : 'Shelf Actions' }}
+            </div>
+            @if (selectedItemId()) {
+              <button (click)="copySelected()">
+                <mat-icon>content_copy</mat-icon> Copy Bin
+              </button>
+              <button (click)="deleteSelected()" class="danger">
+                <mat-icon>delete</mat-icon> Delete Bin
+              </button>
+            } @else {
+              <button (click)="addBin()">
+                <mat-icon>add</mat-icon> Add Bin Here
+              </button>
+            }
+          </div>
+        }
+      </main>
+
+    </div>
+
+  }
+
+</div>

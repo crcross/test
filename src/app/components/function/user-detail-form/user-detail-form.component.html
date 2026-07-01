@@ -1,0 +1,284 @@
+@if (selectedUser; as user) {
+  <main class="w-full flex flex-col gap-6">
+    <!-- Preferences Section -->
+    <div
+      class="backdrop-blur-xl bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow overflow-hidden"
+    >
+      <div class="p-4">
+        <h3 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+          <span class="flex flex-row items-center gap-3">
+            <div
+              class="p-2 rounded-xl bg-lt-layer-300 dark:bg-dk-layer-300 backdrop-blur-sm"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-5 text-primary"
+              >
+                <path
+                  d="M18.75 12.75h1.5a.75.75 0 0 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM12 6a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 6ZM12 18a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 12 18ZM3.75 6.75h1.5a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 0 0 0 1.5ZM5.25 18.75h-1.5a.75.75 0 0 1 0-1.5h1.5a.75.75 0 0 1 0 1.5ZM3 12a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 12ZM9 3.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12.75 12a2.25 2.25 0 1 1 4.5 0 2.25 2.25 0 0 1-4.5 0ZM9 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z"
+                />
+              </svg>
+            </div>
+            <span>Preferences</span>
+          </span>
+        </h3>
+      </div>
+
+      <div class="p-4">
+        <div
+          class="flex flex-row items-center justify-between p-4 rounded-xl backdrop-blur-sm bg-lt-layer-300 dark:bg-dk-layer-300 shadow"
+        >
+          <label
+            class="text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted"
+            for="darkModeToggle"
+            >Dark Mode</label
+          >
+          <app-custom-toggle
+            [(ngModel)]="user.dark_mode"
+            name="dark_mode"
+            (ngModelChange)="saveField('dark_mode')"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Groups & Permissions Section -->
+    <div
+      *appHasScope="['admin']"
+      class="backdrop-blur-xl bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow overflow-hidden"
+    >
+      <!-- Groups -->
+      <div class="p-4">
+        <div class="flex flex-row justify-between items-center">
+          <h1 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+            <span class="flex flex-row items-center gap-3">
+              <div
+                class="p-2 rounded-xl bg-lt-layer-300 dark:bg-dk-layer-300 backdrop-blur-sm"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-5 text-primary"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z"
+                    clip-rule="evenodd"
+                  />
+                  <path
+                    d="M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z"
+                  />
+                </svg>
+              </div>
+              <span>Groups</span>
+            </span>
+          </h1>
+          <button
+            class="group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden"
+            (click)="openUserGroups()"
+          >
+            <span class="relative z-10 flex flex-row items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-4"
+              >
+                <path
+                  d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                />
+              </svg>
+              <span>Edit</span>
+            </span>
+            <div
+              class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200"
+            ></div>
+          </button>
+          @if (showGroupModal === true) {
+            <div
+              class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-2"
+            >
+              <app-modal-popup-search
+                title="Select Groups"
+                [paginatedItems]="roles()"
+                [loading]="_loading"
+                [selectedRecords]="selectedGroupIds"
+                (confirm)="saveUserGroups($event)"
+                (close)="showGroupModal = false"
+              />
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="p-6 border-b border-white/20 dark:border-gray-700/30">
+        @if ((user.groups ?? []).length === 0) {
+          <div
+            class="text-center py-8 rounded-xl backdrop-blur-sm bg-white/20 dark:bg-gray-800/20 border border-white/10 dark:border-gray-700/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-12 mx-auto text-gray-400 dark:text-gray-600 mb-2"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z"
+                clip-rule="evenodd"
+              />
+              <path
+                d="M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z"
+              />
+            </svg>
+            <p class="text-sm text-gray-600 dark:text-gray-400 italic">
+              No groups assigned
+            </p>
+          </div>
+        } @else {
+          <div class="flex flex-col gap-3">
+            @for (group of user.groups; track $index) {
+              <div
+                class="group p-4 rounded-xl backdrop-blur-sm bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 transition-all duration-200"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                >
+                  <div class="flex-1">
+                    <h4 class="font-medium text-lt-txt dark:text-dk-txt mb-1">
+                      {{ group.name }}
+                    </h4>
+                    <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+                      {{ group.description }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Permissions -->
+      <div class="p-4">
+        <div class="flex flex-row justify-between items-center">
+          <h1 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+            <span class="flex flex-row items-center gap-3">
+              <div
+                class="p-2 rounded-xl bg-lt-layer-300 dark:bg-dk-layer-300 backdrop-blur-sm"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-5 text-primary"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <span>Permissions</span>
+            </span>
+          </h1>
+          <button
+            class="group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden"
+            (click)="openUserPermissions()"
+          >
+            <span class="relative z-10 flex flex-row items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-4"
+              >
+                <path
+                  d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                />
+              </svg>
+              <span>Edit</span>
+            </span>
+            <div
+              class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200"
+            ></div>
+          </button>
+          @if (showPermissionModal === true) {
+            <div
+              class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-2"
+            >
+              <app-modal-popup-search
+                title="Select Permissions"
+                [paginatedItems]="scopes()"
+                [loading]="_loading"
+                [selectedRecords]="selectedPermissionIds"
+                (confirm)="saveUserPermissions($event)"
+                (close)="showPermissionModal = false"
+                [liveSearch]="false"
+                (changeEvent)="paginateUserPermissions($event)"
+              />
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="p-6">
+        @if ((user.permissions ?? []).length === 0) {
+          <div
+            class="text-center py-8 rounded-xl backdrop-blur-sm bg-white/20 dark:bg-gray-800/20 border border-white/10 dark:border-gray-700/20"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-12 mx-auto text-gray-400 dark:text-gray-600 mb-2"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <p class="text-sm text-gray-600 dark:text-gray-400 italic">
+              No permissions assigned
+            </p>
+          </div>
+        } @else {
+          <div class="flex flex-col gap-2">
+            @for (perm of user.permissions; track $index) {
+              <div
+                class="p-3 rounded-xl backdrop-blur-sm bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 transition-all duration-200"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                >
+                  <div class="flex-1">
+                    <h4
+                      class="font-medium text-lt-txt dark:text-dk-txt text-sm"
+                    >
+                      {{ perm.name }}
+                    </h4>
+                    <p
+                      class="text-xs text-lt-txt-muted dark:text-dk-txt-muted mt-0.5"
+                    >
+                      {{ perm.description }}
+                    </p>
+                  </div>
+                  <span
+                    class="inline-flex items-center px-2.5 py-1 rounded-lg bg-gray-500/10 text-gray-700 dark:text-gray-300 text-xs font-mono font-medium self-start sm:self-center"
+                  >
+                    {{ perm.code }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+}

@@ -1,0 +1,100 @@
+<!-- Permissions Section -->
+@if (scopes().items; as scopes) {
+  <div
+    class="backdrop-blur-xl bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow overflow-hidden"
+  >
+    <div class="p-4">
+      <div class="flex flex-row justify-between items-center">
+        <h1 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+          <span class="flex flex-row items-center gap-3">
+            <div
+              class="p-2 rounded-xl bg-lt-layer-300 dark:bg-dk-layer-300 backdrop-blur-sm"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                class="size-6 text-primary fill-primary/50"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <span class="flex items-center gap-2">
+              Permissions
+              <span
+                class="px-3 py-1 text-xs font-medium rounded-full bg-gray-500/20 text-gray-700 dark:text-gray-300 backdrop-blur-sm"
+              >
+                readonly
+              </span>
+            </span>
+          </span>
+        </h1>
+        <!-- <app-sort-order />
+      <app-search-bar (searchChange)="onSearchChange($event)"/> -->
+      </div>
+    </div>
+
+    <div class="p-6">
+      <div
+        class="max-h-96 overflow-y-auto rounded-xl backdrop-blur-sm bg-lt-layer-300 dark:bg-dk-layer-300"
+      >
+        @for (category of getGroupedScopes(scopes); track $index) {
+          <div class="mb-6" [class.mb-0]="$last">
+            <div
+              class="sticky top-0 z-20 backdrop-blur-md bg-lt-layer-300 dark:bg-dk-layer-300 px-4 py-3 mb-2 border-b-1 border-lt-layer-400 dark:border-dk-layer-400"
+            >
+              <h3
+                class="font-medium uppercase tracking-wide text-sm text-lt-txt dark:text-dk-txt"
+              >
+                {{ category.name || "Uncategorized" }}
+              </h3>
+            </div>
+            <table class="w-full border-collapse">
+              <tbody>
+                @for (item of category.scopes; track $index) {
+                  <tr
+                    class="border-b border-gray-200/30 dark:border-gray-700/30 transition-all duration-200"
+                  >
+                    <td class="px-3 py-3">
+                      <span
+                        class="text-lt-txt-muted dark:text-dk-txt-muted font-medium text-sm"
+                      >
+                        {{ item.name }}
+                      </span>
+                    </td>
+                    <td class="px-3 py-3">
+                      <span
+                        class="text-lt-txt-muted dark:text-dk-txt-muted text-xs"
+                      >
+                        {{ item.description }}
+                      </span>
+                    </td>
+                    <td class="hidden md:table-cell px-3 py-3">
+                      <span
+                        class="inline-flex items-center px-3 py-1 rounded-lg bg-gray-500/10 text-gray-700 dark:text-gray-300 text-xs font-mono font-medium"
+                      >
+                        {{ item.code }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      @if (this.scopes().totalPageCount > 1) {
+        <app-paginator
+          [perPage]="this.scopes().perPage"
+          [totalRecordCount]="this.scopes().total"
+          [totalPageCount]="this.scopes().totalPageCount"
+          [pageNumber]="this.scopes().page"
+          (pageChange)="onPageChange($event)"
+        />
+      }
+    </div>
+  </div>
+}

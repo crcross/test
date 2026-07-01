@@ -1,0 +1,288 @@
+<main class="p-4 md:p-6">
+  <div class="max-w-7xl mx-auto">
+    @if (!balances() || balances().items.length === 0) {
+      <div
+        class="flex flex-col sm:flex-row gap-4 items-center justify-between mb-6"
+      >
+        <div>
+          <h1 class="text-2xl font-medium text-lt-txt dark:text-dk-txt mb-1">
+            Time Off Balances
+          </h1>
+          <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+            View your available time off and submit requests
+          </p>
+        </div>
+      </div>
+      <div
+        class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-2xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-12"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 rounded-full bg-lt-layer-300 dark:bg-dk-layer-300 flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="w-8 h-8 text-lt-txt-muted dark:text-dk-txt-muted"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <p class="text-lt-txt-muted dark:text-dk-txt-muted">
+            No balances have been given. Please contact your supervisor.
+          </p>
+        </div>
+      </div>
+    } @else {
+      <!-- <div class="max-w-7xl mx-auto"> -->
+      <!-- Header Section -->
+      <div
+        class="flex flex-col sm:flex-row gap-4 items-center justify-between mb-8"
+      >
+        <div>
+          <h1 class="text-2xl font-medium text-lt-txt dark:text-dk-txt mb-1">
+            Time Off Balances
+          </h1>
+          <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted">
+            View your available time off and submit requests
+          </p>
+        </div>
+
+        <button
+          (click)="openRequestForm(null, true)"
+          class="group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden"
+        >
+          <span class="relative z-10 flex flex-row items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-5 group-hover:rotate-360 transition-transform duration-500"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Add Request</span>
+          </span>
+          <div
+            class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200"
+          ></div>
+        </button>
+      </div>
+
+      <!-- Balance Cards -->
+      <div class="flex flex-col gap-3">
+        @for (balance of balances().items; track $index) {
+          <div
+            class="group bg-lt-layer-200 dark:bg-dk-layer-200 rounded-2xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 hover:shadow-md transition-all duration-200 overflow-hidden"
+          >
+            <!-- Card Content -->
+            <div class="p-6">
+              <!-- Category Header -->
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="w-5 h-5 text-primary"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <h2 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+                    {{ balance.category.name }}
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Accrued Hours -->
+                <div
+                  class="bg-lt-layer-300 dark:bg-dk-layer-300 rounded-xl p-4 border border-lt-layer-400 dark:border-dk-layer-400"
+                >
+                  <p
+                    class="text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wide mb-1"
+                  >
+                    Total Accrued
+                  </p>
+                  <p class="text-2xl font-medium text-lt-txt dark:text-dk-txt">
+                    {{ balance.total_hours_accrued }}
+                    <span
+                      class="text-sm font-normal text-lt-txt-muted dark:text-dk-txt-muted ml-1"
+                      >hrs</span
+                    >
+                  </p>
+                </div>
+
+                <!-- Used Hours -->
+                <div
+                  class="bg-lt-layer-300 dark:bg-dk-layer-300 rounded-xl p-4 border border-lt-layer-400 dark:border-dk-layer-400"
+                >
+                  <p
+                    class="text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wide mb-1"
+                  >
+                    Hours Used
+                  </p>
+                  <p class="text-2xl font-medium text-lt-txt dark:text-dk-txt">
+                    {{ balance.total_hours_used }}
+                    <span
+                      class="text-sm font-normal text-lt-txt-muted dark:text-dk-txt-muted ml-1"
+                      >hrs</span
+                    >
+                  </p>
+                </div>
+
+                <!-- Available Hours - Highlighted -->
+                <div
+                  class="bg-gradient-to-br from-secondary/20 to-secondary/10 rounded-xl p-4 border-2 border-secondary/30 relative overflow-hidden"
+                >
+                  <div
+                    class="absolute top-0 right-0 w-20 h-20 bg-secondary/10 rounded-full -mr-10 -mt-10"
+                  ></div>
+                  <p
+                    class="text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wide mb-1 relative z-10"
+                  >
+                    Available
+                  </p>
+                  <p class="text-3xl font-medium text-secondary relative z-10">
+                    {{
+                      balance.total_hours_accrued - balance.total_hours_used
+                        | number: "1.0"
+                    }}
+                    <span
+                      class="text-sm font-normal text-lt-txt-muted dark:text-dk-txt-muted ml-1"
+                      >hrs</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</main>
+
+<!-- <main class="p-6">
+  @if (!balances() || balances().length === 0) {
+  <p class="text-center text-sm text-lt-txt dark:text-dk-txt italic my-8">
+    No balances added yet. Please contact supervisor.
+  </p>
+  } @else {
+  <div class="flex flex-col items-center gap-4">
+    <button (click)="openRequestForm(null, true)"
+      class="place-self-end group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden">
+      <span class="relative z-10 flex flex-row items-center gap-2">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+          class="size-5 group-hover:rotate-360 transition-transform duration-500">
+          <path fill-rule="evenodd"
+            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+            clip-rule="evenodd" />
+        </svg>
+        <span>Add Request</span>
+      </span>
+      <div
+        class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200">
+      </div>
+    </button>
+
+    @for (balance of balances(); track $index) {
+    <div
+      class="w-full bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow hover:shadow-lg transition-shadow p-6 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-medium text-lt-txt dark:text-dk-txt">
+          {{ balance.category.name }}
+        </h2>
+      </div>
+
+      <div class="space-y-2 text-gray-700 dark:text-gray-200">
+        <div class="flex items-center gap-2">
+          <span class="font-medium">Total Hours Accrued:</span>
+          <span>{{ balance.total_hours_accrued }}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-medium">Total Hours Used:</span>
+          <span>{{ balance.total_hours_used }}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-primary">Hours Available:</span>
+          <span class="text-lg font-medium text-green-600 dark:text-green-400">
+            {{
+            balance.total_hours_accrued - balance.total_hours_used | number: '1.0'
+            }}
+          </span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</main> -->
+
+<!-- <p
+  *ngIf="balances() === null"
+  class="text-sm text-gray-600 dark:text-gray-400 italic m-8"
+>
+  No balances added yet. Please contact supervisor.
+</p>
+<div
+  *ngFor="let balance of balances()"
+  class="w-full flex flex-col items-start gap-1.5 p-4"
+>
+  <div class="w-full flex flex-row items-center justify-between p-2">
+    <h2
+      class="text-xl font-medium text-primary-dark dark:text-primary-light underline mb-2"
+    >
+      {{ balance.category.name }}
+    </h2>
+    <button
+      class="px-3 py-1.5 rounded-full bg-secondary dark:bg-secondary-dark hover:bg-secondary-dark dark:hover:bg-secondary hover:text-white dark:hover:text-black"
+      (click)="openRequestForm(null, true)"
+    >
+      <span class="flex flex-row items-center gap-1.5">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="size-6"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <h1 class="hidden md:block">Add Request</h1>
+      </span>
+    </button>
+  </div>
+  <div class="flex flex-col p-2 ">
+    <p class="p-1">Total Hours Accrued: {{ balance.total_hours_accrued }}</p>
+    <p class="p-1">Total Hours Used: {{ balance.total_hours_used }}</p>
+    <p class="p-1">
+      Hours Available:
+      {{
+        balance.total_hours_accrued - balance.total_hours_used | number : "1.0"
+      }}
+  </p>
+</div>
+</div> -->

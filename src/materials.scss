@@ -1,0 +1,253 @@
+.dark {
+  .paper {
+    background: rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .glow {
+    &:hover {
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.99));
+      animation: flicker 60s linear infinite;
+    }
+  }
+  .glow-icon {
+    &:hover {
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.99));
+      animation: flicker 60s linear infinite;
+    }
+  }
+
+  .glow {
+    &:hover {
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+      animation: flicker 60s linear infinite;
+      animation: flicker 600s linear infinite !important;
+      .mat-mdc-standard-chip {
+        --mdc-chip-label-text-color: #fff;
+      }
+    }
+  }
+  .glow-text {
+    animation: flicker 600s linear infinite !important;
+    .mat-mdc-standard-chip {
+    }
+  }
+  .tint {
+    background: transparent;
+  }
+  .frosted-glass {
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(11.1px) !important;
+    -webkit-backdrop-filter: blur(11.1px) !important;
+
+    &:hover {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+    &:focus {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+  }
+  .glow-button {
+    // color: transparentize(
+    //   $amount: 0.1
+    // ) !important;
+    &:hover {
+      filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.99));
+      animation: flicker 60s linear infinite;
+    }
+  }
+  @keyframes flicker {
+    0% {
+      color: #ffffff !important;
+      text-shadow: 0 0 0.25vw #ffffffe8;
+    }
+    1% {
+      color: #ffffff !important;
+      text-shadow: 0 0 0.25vw #ffffffe8;
+    }
+    100% {
+      color: #ffffff !important;
+      text-shadow:
+        0 0 0.125vw #ffffffe8,
+        0 0 0.25vw #ffffffe8,
+        0 0 0.33vw #ffffffe8,
+        0 0 0.475vw #ffffffe8,
+        0 0 0.5vw #fff;
+    }
+  }
+  @keyframes backlight {
+    0%,
+    20% {
+      box-shadow:
+        0 -0.1rem 0.3rem rgba(255, 255, 255, 0.3),
+        // top rim light
+        0 0.5rem 1rem -0.5rem rgba(255, 255, 255, 0.3);
+    }
+    100% {
+      box-shadow:
+        0 -0.25rem 0.5rem rgba(255, 255, 255, 0.5),
+        0 0.75rem 2rem -1rem rgba(255, 255, 255, 0.2),
+        0 1.5rem 3rem -1.5rem rgba(255, 255, 255, 0.1);
+    }
+  }
+  .backlight {
+    animation: cardGlow 0.5s infinite alternate;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      animation: backlight 600s infinite alternate;
+    }
+  }
+
+  .backlight-on {
+    transition: box-shadow 0.3s ease;
+
+    animation: backlight 600s infinite alternate;
+  }
+}
+
+.light {
+  @keyframes shadowFlicker {
+    0% {
+      box-shadow:
+        0 -0.2rem 0.4rem rgba(0, 0, 0, 0.2),
+        // upward shadow
+        0 0.2rem 0.4rem rgba(0, 0, 0, 0.2),
+        // downward shadow
+        -0.1rem 0 0.2rem rgba(0, 0, 0, 0.1),
+        // left shadow
+        0.1rem 0 0.2rem rgba(0, 0, 0, 0.1); // right shadow
+    }
+
+    33% {
+      box-shadow:
+        0 -0.3rem 0.6rem rgba(0, 0, 0, 0.25),
+        0 0.3rem 0.6rem rgba(0, 0, 0, 0.25),
+        -0.15rem 0 0.3rem rgba(0, 0, 0, 0.15),
+        0.15rem 0 0.3rem rgba(0, 0, 0, 0.15);
+    }
+
+    66% {
+      box-shadow:
+        0 -0.25rem 0.5rem rgba(0, 0, 0, 0.2),
+        0 0.25rem 0.5rem rgba(0, 0, 0, 0.2),
+        -0.1rem 0 0.2rem rgba(0, 0, 0, 0.1),
+        0.1rem 0 0.2rem rgba(0, 0, 0, 0.1);
+    }
+
+    100% {
+      box-shadow:
+        0 -0.35rem 0.7rem rgba(0, 0, 0, 0.3),
+        0 0.35rem 0.7rem rgba(0, 0, 0, 0.3),
+        -0.2rem 0 0.4rem rgba(0, 0, 0, 0.2),
+        0.2rem 0 0.4rem rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  // Usage for light mode inverted backlighting effect
+  .backlight {
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+  }
+
+  .backlight-on {
+    transition: box-shadow 0.3s ease;
+    animation: shadowFlicker 30s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% {
+      color: #ffffffe8 !important;
+      text-shadow: 0 0 0.25vw #ffffffe8;
+    }
+    1% {
+      color: #ffffffe8 !important;
+      text-shadow: 0 0 0.25vw #ffffffe8;
+    }
+    100% {
+      color: #ffffffe8 !important;
+      text-shadow:
+        0 0 0.125vw #ffffffe8,
+        0 0 0.25vw #ffffffe8,
+        0 0 0.33vw #ffffffe8,
+        0 0 0.475vw #ffffffe8,
+        0 0 0.5vw #fff;
+    }
+  }
+  .stained-glass {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(11.1px) !important;
+    -webkit-backdrop-filter: blur(11.1px) !important;
+    &:hover {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+    &:focus {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+  }
+  .frosted-glass {
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(11.1px) !important;
+    -webkit-backdrop-filter: blur(11.1px) !important;
+    .mdc-evolution-chip__text-label {
+      color: white !important;
+    }
+    .mat-mdc-chip-action-label {
+      color: white !important;
+    }
+    &:hover {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+    &:focus {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+  }
+  .flat {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border: 3px;
+    -webkit-backdrop-filter: none !important;
+  }
+  .tint {
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(11.1px) !important;
+    -webkit-backdrop-filter: blur(11.1px) !important;
+    background: transparentize($color: #000000, $amount: 0.2);
+    .mdc-evolution-chip__text-label {
+      color: white !important;
+    }
+    .mat-mdc-chip-action-label {
+      color: white !important;
+    }
+    &:hover {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+    &:focus {
+      animation: shadowFlicker 3s infinite alternate;
+    }
+  }
+
+  .glow {
+    // color: transparentize(
+    //   $color: mat.get-color-from-palette($themePrimary, darker),
+    //   $amount: 0.1
+    // ) !important;
+    &:hover {
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+      animation: flicker 60s linear infinite;
+
+      animation: flicker 600s linear infinite !important;
+      .mat-mdc-standard-chip {
+      }
+    }
+  }
+}

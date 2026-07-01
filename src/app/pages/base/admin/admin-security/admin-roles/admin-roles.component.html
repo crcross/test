@@ -1,0 +1,130 @@
+<!-- Groups Section -->
+@if (roles().items; as groups) {
+  <!-- <app-search-bar [items]="groups" [searchFields]="['name', 'description', 'code']" placeholder="Search roles..."
+    (search)="onRoleSearch($event)" /> -->
+  <div
+    class="backdrop-blur-xl bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow overflow-hidden"
+  >
+    <div class="p-4 flex flex-col gap-4">
+      <div class="flex flex-row justify-between items-center">
+        <h1 class="text-xl font-medium text-lt-txt dark:text-dk-txt">
+          <span class="flex flex-row items-center gap-3">
+            <div
+              class="p-2 rounded-xl bg-lt-layer-300 dark:bg-dk-layer-300 backdrop-blur-sm"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                class="size-6 text-primary fill-primary/50"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z"
+                  clip-rule="evenodd"
+                />
+                <path
+                  d="M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z"
+                />
+              </svg>
+            </div>
+            <span>Groups</span>
+          </span>
+        </h1>
+        <button
+          (click)="openGroupForm(null, true)"
+          class="group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden"
+        >
+          <span class="relative z-10 flex flex-row items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="size-5 group-hover:rotate-90 transition-transform duration-200"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>New Group</span>
+          </span>
+          <div
+            class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200"
+          ></div>
+        </button>
+      </div>
+      <!-- <div class="flex flex-row items-center justify-end">
+        <app-sort-order />
+      </div> -->
+    </div>
+    <div class="p-6">
+      <div
+        class="max-h-96 overflow-y-auto rounded-xl backdrop-blur-sm bg-lt-layer-300 dark:bg-dk-layer-300"
+      >
+        <table class="w-full border-collapse">
+          <thead
+            class="sticky top-0 z-10 backdrop-blur-md bg-lt-layer-400 dark:bg-dk-layer-400"
+          >
+            <tr>
+              <th
+                class="p-4 text-left font-medium text-lt-txt dark:text-dk-txt text-sm uppercase tracking-wider"
+              >
+                Name
+              </th>
+              <th
+                class="p-4 text-left font-medium text-lt-txt dark:text-dk-txt text-sm uppercase tracking-wider"
+              >
+                Description
+              </th>
+              <th
+                class="hidden md:table-cell p-4 text-left font-medium text-lt-txt dark:text-dk-txt text-sm uppercase tracking-wider"
+              >
+                Code
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of groups; track $index) {
+              <tr
+                (click)="selectGroup(item.id)"
+                class="group border-b border-lt-layer-400 dark:border-dk-layer-400 hover:bg-primary/10 dark:hover:bg-primary/5 transition-all duration-200 cursor-pointer"
+              >
+                <td class="px-4 py-4">
+                  <span
+                    class="font-medium text-lt-txt-muted dark:text-dk-txt-muted group-hover:text-primary transition-colors"
+                  >
+                    {{ item.name }}
+                  </span>
+                </td>
+                <td class="px-4 py-4">
+                  <span
+                    class="text-lt-txt-muted dark:text-dk-txt-muted text-sm"
+                  >
+                    {{ item.description }}
+                  </span>
+                </td>
+                <td class="hidden md:table-cell px-4 py-4">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-lg bg-primary/10 text-lt-txt-muted dark:text-dk-txt-muted text-xs font-mono font-medium"
+                  >
+                    {{ item.code }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (this.roles().totalPageCount > 1) {
+        <app-paginator
+          [perPage]="this.roles().perPage"
+          [totalRecordCount]="this.roles().total"
+          [totalPageCount]="this.roles().totalPageCount"
+          [pageNumber]="this.roles().page"
+          (pageChange)="onPageChange($event)"
+        />
+      }
+    </div>
+  </div>
+}

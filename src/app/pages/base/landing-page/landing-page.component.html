@@ -1,0 +1,35 @@
+<div class="flex flex-col justify-between h-full">
+  <div class="p-10 m-5 md:p-20 md:m-20 rounded-3xl bg-primary">
+    <div class="flex flex-col items-center justify-center">
+      <h1 class="text-xl md:text-4xl font-semibold text-center mb-4">
+        Welcome to 'Set App Name in landing-page.component.html'
+      </h1>
+      <h4 class="text-xs md:text-lg text-center mb-2">
+        Your one-stop solution for all things 'Insert App Name in landing-page.component.html'
+      </h4>
+      <button mat-flat-button (click)="login()">Get Started</button>
+    </div>
+    <section class="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-5 m-5">
+      <mat-card
+        class="h-full flex flex-col gap-2 justify-between items-center text-center p-2 bg-custom-primary-cards text-sm md:text-md"
+        *ngFor="let feature of features"
+      >
+        <mat-card-header>
+          <mat-card-title>{{ feature.title }} </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ feature.description }}</p>
+        </mat-card-content>
+        <mat-card-footer>
+          <button
+            (click)="goToLink(feature.url)"
+            mat-raised-button
+            (tooltip)="(feature.url)"
+          >
+            Go
+          </button>
+        </mat-card-footer>
+      </mat-card>
+    </section>
+  </div>
+</div>

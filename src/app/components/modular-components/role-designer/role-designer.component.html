@@ -1,0 +1,77 @@
+<!--  -->
+@if (this.isNew() || this.tableView) {
+  <app-hot-nesterizer
+    [nest]="this.hotNest"
+    [isNew]="this.isNew"
+    [tableView]="tableView"
+    [nestCount]="this.nestCount"
+  ></app-hot-nesterizer>
+} @else {
+  <!-- role-editor.component.html -->
+  <div class="max-w-5xl mx-auto p-6 space-y-6 shadow rounded-lg">
+    <form [formGroup]="this.hotNest.form.formGroup">
+      <!-- Role Name -->
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Role Name</mat-label>
+        <input
+          matInput
+          placeholder="Enter role name"
+          [formControlName]="'name'"
+        />
+      </mat-form-field>
+
+      <!-- Claims Assignment Header -->
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Assign Claims</h3>
+        <div class="space-x-2">
+          <button
+            mat-button
+            color="primary"
+            type="button"
+            (click)="selectAll()"
+          >
+            Select All
+          </button>
+          <button mat-button color="warn" type="button" (click)="clearAll()">
+            Clear
+          </button>
+          @if (this.hotNest.saveSubscription) {
+            <button
+              mat-button
+              color="primary"
+              type="button"
+              (click)="
+                this.hotNest.saveSubscription(this.rebuildApplicationRole())
+              "
+            >
+              Save Role<mat-icon>save</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Grouped Claims -->
+      @for (group of groupedClaims | keyvalue; track group) {
+        <ng-container>
+          <div class="mb-4">
+            <h4 class="font-semibold text-gray-700 capitalize mb-2">
+              {{ group.key }}
+            </h4>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+              @for (verb of group.value.verbs; track verb) {
+                <mat-checkbox
+                  [checked]="group.value.claims[verb].selected"
+                  (change)="toggleClaim(group.key, verb)"
+                >
+                  {{ verb }} - {{ group.value.claims[verb].description }}
+                </mat-checkbox>
+              }
+            </div>
+          </div>
+          <mat-divider class="my-4"></mat-divider>
+        </ng-container>
+      }
+    </form>
+  </div>
+}

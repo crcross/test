@@ -1,0 +1,471 @@
+<main class="p-4 md:p-6 bg-lt-layer-100 dark:bg-dk-layer-100">
+  @if (selectedRole(); as group) {
+    <div class="max-w-7xl mx-auto">
+      <!-- Back Button -->
+      <button
+        (click)="navigateBack()"
+        class="flex flex-row items-center gap-2 text-sm bg-lt-layer-200 dark:bg-dk-layer-200 py-2 px-3 rounded text-lt-txt-muted dark:text-dk-txt-muted hover:text-lt-txt dark:hover:text-dk-txt mb-4 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="w-4 h-4 mb-0.5"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7.72 12.53a.75.75 0 0 1 0-1.06l7.5-7.5a.75.75 0 1 1 1.06 1.06L9.31 12l6.97 6.97a.75.75 0 1 1-1.06 1.06l-7.5-7.5Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        Back to Groups
+      </button>
+
+      <!-- Header Card -->
+      <div
+        class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-6 mb-6"
+      >
+        <div class="flex flex-row items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-6 h-6 text-primary"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M8.25 6.75a3.75 3.75 0 1 1 7.5 0 3.75 3.75 0 0 1-7.5 0ZM15.75 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM2.25 9.75a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6.31 15.117A6.745 6.745 0 0 1 12 12a6.745 6.745 0 0 1 6.709 7.498.75.75 0 0 1-.372.568A12.696 12.696 0 0 1 12 21.75c-2.305 0-4.47-.612-6.337-1.684a.75.75 0 0 1-.372-.568 6.787 6.787 0 0 1 1.019-4.38Z"
+                    clip-rule="evenodd"
+                  />
+                  <path
+                    d="M5.082 14.254a8.287 8.287 0 0 0-1.308 5.135 9.687 9.687 0 0 1-1.764-.44l-.115-.04a.563.563 0 0 1-.373-.487l-.01-.121a3.75 3.75 0 0 1 3.57-4.047ZM20.226 19.389a8.287 8.287 0 0 0-1.308-5.135 3.75 3.75 0 0 1 3.57 4.047l-.01.121a.563.563 0 0 1-.373.486l-.115.04c-.567.2-1.156.349-1.764.441Z"
+                  />
+                </svg>
+              </div>
+              <h1 class="text-2xl font-medium text-lt-txt dark:text-dk-txt">
+                {{ group.name }}
+              </h1>
+              <span
+                class="hidden sm:inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-primary/20 text-primary border border-primary/30"
+              >
+                {{ group.code }}
+              </span>
+            </div>
+
+            <div
+              class="flex flex-col gap-1 text-sm text-lt-txt-muted dark:text-dk-txt-muted"
+            >
+              <p class="flex items-center gap-2">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-4 h-4"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Created {{ group.created_at | date: "MMM d, yyyy" }}
+              </p>
+              @if (group.updated_at) {
+                <p class="flex items-center gap-2">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4"
+                  >
+                    <path
+                      d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32l8.4-8.4Z"
+                    />
+                    <path
+                      d="M5.25 5.25a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3V13.5a.75.75 0 0 0-1.5 0v5.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V8.25a1.5 1.5 0 0 1 1.5-1.5h5.25a.75.75 0 0 0 0-1.5H5.25Z"
+                    />
+                  </svg>
+                  Last updated {{ group.updated_at | date: "MMM d, yyyy" }}
+                </p>
+              }
+              <div class="sm:hidden">
+                <p
+                  class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-medium bg-primary/20 text-primary border border-primary/30"
+                >
+                  {{ group.code }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Button -->
+          @if (!isEditMode()) {
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              <button
+                (click)="toggleEditMode()"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted bg-primary/10 hover:bg-primary/20 border border-primary/30 transition-all"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-4 h-4"
+                >
+                  <path
+                    d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                  />
+                </svg>
+                <span class="hidden md:block">Edit Group</span>
+              </button>
+              @if (!deleteConfirmation()) {
+                <button
+                  (click)="toggleDeleteConfirm()"
+                  class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted bg-lt-warning-muted/10 hover:bg-lt-warning-muted/20 dark:bg-dk-warning-muted/10 dark:hover:bg-dk-warning-muted/20 border border-lt-warning-muted dark:border-dk-warning-muted/30 transition-all"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-4"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                    />
+                  </svg>
+                  <span class="hidden md:block">Delete Group</span>
+                </button>
+              } @else {
+                <div class="flex flex-col items-center justify-center gap-4">
+                  <button
+                    (click)="onDelete()"
+                    class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted bg-lt-success-muted/10 hover:bg-lt-success-muted/20 dark:bg-dk-success-muted/10 dark:hover:bg-dk-success-muted/20 border border-lt-success-muted dark:border-dk-success-muted/30 transition-all"
+                  >
+                    @if (!_loading()) {
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        class="size-4"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                        />
+                      </svg>
+                      <span class="hidden md:block">Confirm Delete?</span>
+                    } @else {
+                      <app-loading-spinner-small />
+                      <span class="hidden md:block">Deleting...</span>
+                    }
+                  </button>
+                  <button
+                    (click)="toggleDeleteConfirm()"
+                    class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-lt-txt-muted dark:text-dk-txt-muted bg-lt-layer-400/10 dark:bg-dk-layer-400/10 border border-lt-layer-400/30 dark:border-dk-layer-400/30 shadow hover:bg-lt-layer-400/20 dark:hover:bg-dk-layer-400/20 transition-all"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="currentColor"
+                      class="size-4"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18 18 6M6 6l12 12"
+                      />
+                    </svg>
+                    <span class="hidden md:block">Cancel</span>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (!isEditMode()) {
+        <!-- View Mode -->
+        <div class="space-y-4">
+          <!-- Description Card -->
+          <div
+            class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden"
+          >
+            <div
+              class="flex flex-row gap-2 bg-lt-layer-300 dark:bg-dk-layer-300 border-b border-lt-layer-300 dark:border-dk-layer-300 p-4"
+            >
+              <div class="p-2 rounded bg-lt-layer-400 dark:bg-dk-layer-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="w-5 h-5 text-primary"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 0 1-3.476.383.39.39 0 0 0-.297.17l-2.755 4.133a.75.75 0 0 1-1.248 0l-2.755-4.133a.39.39 0 0 0-.297-.17 48.9 48.9 0 0 1-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <h2
+                class="text-sm font-medium text-lt-txt dark:text-dk-txt uppercase tracking-wide flex items-center"
+              >
+                Description
+              </h2>
+            </div>
+            <div class="p-6">
+              @if (group.description) {
+                <p class="text-sm text-lt-txt dark:text-dk-txt">
+                  {{ group.description }}
+                </p>
+              } @else {
+                <p
+                  class="text-sm text-lt-txt-muted dark:text-dk-txt-muted italic"
+                >
+                  No description provided.
+                </p>
+              }
+            </div>
+          </div>
+
+          <!-- Permissions Card -->
+          @if (selectedRoleScopes(); as scopes) {
+            <div
+              class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden"
+            >
+              <div
+                class="flex flex-row items-center justify-between gap-2 bg-lt-layer-300 dark:bg-dk-layer-300 border-b border-lt-layer-300 dark:border-dk-layer-300 p-4"
+              >
+                <div class="flex items-center gap-2">
+                  <div class="p-2 rounded bg-lt-layer-400 dark:bg-dk-layer-400">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="w-5 h-5 text-primary"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <h2
+                    class="text-sm font-medium text-lt-txt dark:text-dk-txt uppercase tracking-wide"
+                  >
+                    Permissions ({{ scopes.length || 0 }})
+                  </h2>
+                </div>
+                <button
+                  (click)="openPermissionModal()"
+                  class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-primary bg-primary/10 hover:bg-primary/20 border border-primary/30 transition-all"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="w-4 h-4"
+                  >
+                    <path
+                      d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.2Z"
+                    />
+                  </svg>
+                  Manage
+                </button>
+              </div>
+              <div class="p-6">
+                @if (scopes && scopes.length > 0) {
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    @for (permission of scopes; track permission.id) {
+                      <div
+                        class="flex items-center justify-between bg-lt-layer-300 dark:bg-dk-layer-300 rounded-lg p-3 border border-lt-layer-400 dark:border-dk-layer-400"
+                      >
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="w-4 h-4 text-success flex-shrink-0"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          <span
+                            class="text-sm font-medium text-lt-txt dark:text-dk-txt truncate"
+                          >
+                            {{ permission.name }}
+                          </span>
+                        </div>
+                        <button
+                          (click)="removePermission(permission.id)"
+                          class="ml-2 p-1 rounded hover:bg-warning/10 transition-colors flex-shrink-0"
+                          title="Remove permission"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="w-4 h-4 text-warning"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M5.47 5.47a.75.75 0 0 1 1.06 0L12 10.94l5.47-5.47a.75.75 0 1 1 1.06 1.06L13.06 12l5.47 5.47a.75.75 0 1 1-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 0 1-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 0 1 0-1.06Z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p
+                    class="text-sm text-lt-txt-muted dark:text-dk-txt-muted italic text-center py-4"
+                  >
+                    No permissions assigned yet.
+                  </p>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <!-- Edit Mode Form -->
+        <div
+          class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 p-6"
+        >
+          <h2 class="text-lg font-medium text-lt-txt dark:text-dk-txt mb-6">
+            Edit Group
+          </h2>
+
+          <form [formGroup]="form" (ngSubmit)="onSave()" class="space-y-6">
+            <!-- Name -->
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                Group Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="name"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 transition-all"
+                [ngClass]="{
+                  'border-red-500 focus:ring-red-500':
+                    form.get('name')?.invalid && form.get('name')?.touched,
+                  'border-gray-300 dark:border-gray-600 focus:ring-primary': !(
+                    form.get('name')?.invalid && form.get('name')?.touched
+                  ),
+                }"
+              />
+            </div>
+
+            <!-- Code -->
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                Group Code <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="code"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border rounded-lg focus:outline-none focus:ring-2 transition-all"
+                [ngClass]="{
+                  'border-red-500 focus:ring-red-500':
+                    form.get('code')?.invalid && form.get('code')?.touched,
+                  'border-gray-300 dark:border-gray-600 focus:ring-primary': !(
+                    form.get('code')?.invalid && form.get('code')?.touched
+                  ),
+                }"
+              />
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label
+                class="block mb-2 font-medium text-sm text-lt-txt dark:text-dk-txt"
+              >
+                Description
+              </label>
+              <textarea
+                formControlName="description"
+                rows="4"
+                class="w-full px-4 py-2.5 bg-lt-layer-300 dark:bg-dk-layer-300 text-lt-txt dark:text-dk-txt border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
+                placeholder="Describe the purpose of this group..."
+              ></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div
+              class="flex items-center justify-end gap-3 pt-4 border-t border-lt-layer-300 dark:border-dk-layer-300"
+            >
+              <button
+                type="button"
+                (click)="toggleEditMode()"
+                class="px-5 py-2.5 rounded-lg text-sm font-medium text-lt-txt dark:text-dk-txt bg-lt-layer-300 dark:bg-dk-layer-300 hover:bg-lt-layer-400 dark:hover:bg-dk-layer-400 border border-lt-layer-400 dark:border-dk-layer-400 transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                [disabled]="form.invalid || _loading()"
+                class="px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-lt-success-muted dark:bg-dk-success-muted hover:bg-lt-success-muted/90 hover:dark:bg-dk-success-muted/90 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md"
+              >
+                @if (_loading()) {
+                  <div class="flex flex-row gap-2 items-center">
+                    Saving changes...
+                    <div
+                      class="animate-spin h-5 w-5 border-2 border-secondary border-t-transparent rounded-full"
+                    ></div>
+                  </div>
+                } @else {
+                  Save Changes
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+  }
+</main>
+
+<!-- Permission Modal -->
+@if (showPermissionModal()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-2"
+  >
+    -->
+    <app-modal-popup-search
+      title="Manage Permissions"
+      [paginatedItems]="allPermissions()"
+      [loading]="_loading()"
+      [selectedRecords]="selectedRoleScopeIds()"
+      (confirm)="savePermissions($event)"
+      (close)="showPermissionModal.set(false)"
+      [liveSearch]="false"
+      (changeEvent)="paginatePermissions($event)"
+      displayKey="name"
+    />
+  </div>
+}

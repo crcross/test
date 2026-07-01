@@ -1,0 +1,277 @@
+<!-- Orders Table Card -->
+@if (orders && orders.items && orders.items.length > 0) {
+  <div class="flex flex-col gap-4">
+    <div class="flex-shrink-0">
+      <app-search-bar placeholder="Search {{ title | lowercase }}..." />
+    </div>
+    <div
+      class="bg-lt-layer-200 dark:bg-dk-layer-200 rounded-xl shadow-sm border border-lt-layer-300 dark:border-dk-layer-300 overflow-hidden"
+    >
+      @if (orders.items.length > 0) {
+        <!-- Table Container -->
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-lt-layer-300 dark:bg-dk-layer-300">
+              <tr class="border-b border-lt-layer-300 dark:border-dk-layer-300">
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Order #
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Type
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Vendor
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Status
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Order Date
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Delivery
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Allocated Freight
+                </th>
+                <th
+                  class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider"
+                >
+                  Weight
+                </th>
+                <!-- <th
+              class="px-6 py-3 text-center text-xs font-medium text-lt-txt-muted dark:text-dk-txt-muted uppercase tracking-wider">
+              Actions
+            </th> -->
+              </tr>
+            </thead>
+            <tbody
+              class="divide-y divide-lt-layer-300 dark:divide-dk-layer-300"
+            >
+              @for (order of orders.items; track order.id) {
+                <tr
+                  (click)="viewOrderDetails(order.id)"
+                  class="hover:bg-lt-layer-300 dark:hover:bg-dk-layer-300 transition-colors"
+                >
+                  <!-- Order Number -->
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div
+                      class="text-sm text-center font-medium text-lt-txt dark:text-dk-txt"
+                    >
+                      {{ order.order_number ?? "N/A" }}
+                    </div>
+                  </td>
+
+                  <!-- Order Type -->
+                  <td class="px-6 py-4 text-center whitespace-nowrap">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium uppercase"
+                      [ngClass]="{
+                        'bg-blue-500/20 text-blue-400 border border-blue-500/30':
+                          order.order_type === 'inbound',
+                        'bg-purple-500/20 text-purple-400 border border-purple-500/30':
+                          order.order_type === 'outbound',
+                      }"
+                    >
+                      {{ order.order_type }}
+                    </span>
+                  </td>
+
+                  <!-- Customer/Vendor -->
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div
+                      class="text-sm text-center text-lt-txt dark:text-dk-txt"
+                    >
+                      @if (order.order_type === "customer" && order.customer) {
+                        {{ order.customer.name }}
+                      } @else if (
+                        order.order_type === "vendor" && order.vendor
+                      ) {
+                        {{ order.vendor.name }}
+                      } @else {
+                        <span class="text-lt-txt-muted dark:text-dk-txt-muted"
+                          >Not assigned</span
+                        >
+                      }
+                    </div>
+                  </td>
+
+                  <!-- Status -->
+                  <td class="px-6 py-4 whitespace-nowrap text-center">
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium uppercase"
+                      [ngClass]="{
+                        'bg-success/20 text-lt-success-muted dark:text-dk-success-muted border border-success/30':
+                          order.order_status === 'completed' ||
+                          order.order_status === 'delivered',
+                        'bg-caution/20 text-lt-txt-muted dark:text-dk-txt-muted border border-caution/30':
+                          order.order_status === 'pending' ||
+                          order.order_status === 'in_progress' ||
+                          order.order_status === 'entered',
+                        'bg-primary/20 text-primary border border-primary/30':
+                          order.order_status === 'confirmed' ||
+                          order.order_status === 'filled',
+                        'bg-gray-500/20 text-gray-400 border border-gray-500/30':
+                          order.order_status === 'cancelled',
+                      }"
+                    >
+                      {{ order.order_status?.replace("_", " ") }}
+                    </span>
+                  </td>
+
+                  <!-- Order Date -->
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-center text-lt-txt-muted dark:text-dk-txt-muted"
+                  >
+                    {{ order.order_date | date: "MMM d, yyyy" }}
+                  </td>
+
+                  <!-- Delivery -->
+                  <td class="px-6 py-4 whitespace-nowrap text-center">
+                    <div class="text-sm text-lt-txt dark:text-dk-txt">
+                      @if (order.delivery_date) {
+                        <div class="flex items-center gap-1">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                            class="w-4 h-4"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                          {{ order.delivery_date | date: "MMM d" }}
+                        </div>
+                        @if (order.delivery_time) {
+                          <div
+                            class="text-xs text-lt-txt-muted dark:text-dk-txt-muted"
+                          >
+                            {{ order.delivery_time }}
+                          </div>
+                        }
+                      } @else {
+                        <span class="text-lt-txt-muted dark:text-dk-txt-muted"
+                          >TBD</span
+                        >
+                      }
+                    </div>
+                    <div
+                      class="text-xs text-lt-txt-muted dark:text-dk-txt-muted mt-0.5"
+                    >
+                      {{ order.delivery_method }}
+                    </div>
+                  </td>
+
+                  <!-- Estimated Total -->
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-sm text-center font-medium text-lt-txt dark:text-dk-txt"
+                  >
+                    @if (order.allocated_freight) {
+                      {{ order.allocated_freight | currency }}
+                    } @else {
+                      <span class="text-lt-txt-muted dark:text-dk-txt-muted"
+                        >—</span
+                      >
+                    }
+                  </td>
+
+                  <!-- Weight -->
+                  <td
+                    class="px-6 py-4 whitespace-nowrap text-center text-sm text-lt-txt-muted dark:text-dk-txt-muted"
+                  >
+                    @if (order.estimated_weight) {
+                      {{ order.estimated_weight }} lbs
+                    } @else {
+                      <span class="text-lt-txt-muted dark:text-dk-txt-muted"
+                        >—</span
+                      >
+                    }
+                  </td>
+
+                  <!-- Actions -->
+                  <!-- <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+              <button (click)="viewOrderDetails(order.id)"
+                class="text-primary hover:text-primary/80 font-medium transition-colors">
+                View
+              </button>
+            </td> -->
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (orders.totalPageCount > 1) {
+            <app-paginator
+              [totalRecordCount]="orders.total"
+              [pageNumber]="orders.page"
+              [perPage]="orders.perPage"
+              [totalPageCount]="orders.totalPageCount"
+            />
+          }
+        </div>
+      } @else {
+        <!-- Empty State -->
+        <div class="p-12 text-center">
+          <div
+            class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-lt-layer-300 dark:bg-dk-layer-300 mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-8 h-8 text-lt-txt-muted dark:text-dk-txt-muted"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"
+              />
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-lt-txt dark:text-dk-txt mb-1">
+            No orders assigned
+          </h3>
+          <p class="text-sm text-lt-txt-muted dark:text-dk-txt-muted mb-4">
+            There are no orders currently assigned to this delivery.
+          </p>
+          @if (isEditMode()) {
+            <button
+              (click)="addOrders()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-primary hover:bg-primary/90 text-white transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="w-4 h-4"
+              >
+                <path
+                  d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"
+                />
+              </svg>
+              Assign Orders
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

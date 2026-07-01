@@ -1,0 +1,11 @@
+.bg-primary {
+  background: linear-gradient(
+    45deg,
+    var(--mat-sys-primary),
+    var(--mat-sys-surface-dim)
+  );
+}
+
+.bg-custom-primary-cards {
+  background: var(--mat-sys-on-secondary);
+}

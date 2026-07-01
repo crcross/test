@@ -1,0 +1,169 @@
+@use "@angular/material" as mat;
+
+/* ─── Light Theme — Crimson & Warm Chrome ───────────────────────────────── */
+:root,
+:host {
+  @include mat.theme-overrides((
+    // Primary — Crimson Brand
+    primary:                  #8E2A2A,
+    on-primary:               #ffffff,
+    primary-container:        #FFDAD9,
+    on-primary-container:     #3B0000,
+    inverse-primary:          #FFAEAE,
+
+    // Secondary — Muted Rose Steel
+    secondary:                #7D5555,
+    on-secondary:             #ffffff,
+    secondary-container:      #FFDAD9,
+    on-secondary-container:   #2C1515,
+
+    // Tertiary — Warm Amber complement
+    tertiary:                 #7A5900,
+    on-tertiary:              #ffffff,
+    tertiary-container:       #FFDF99,
+    on-tertiary-container:    #261900,
+
+    // Backgrounds & surfaces
+    background:               #FFFBFF,
+    on-background:            #1A1111,
+    surface:                  #FFFBFF,
+    surface-dim:              #F5EDED,
+    surface-bright:           #FFFBFF,
+    surface-container-lowest: #ffffff,
+    surface-container-low:    #FFF0EF,
+    surface-container:        #FDE3E3,
+    surface-container-high:   #F5D5D5,
+    surface-container-highest:#EAC8C8,
+    on-surface:               #1A1111,
+
+    surface-tint:             #8E2A2A,
+
+    // Functional
+    error:                    #BA1A1A,
+    outline:                  #9A7E7E,
+    outline-variant:          #D2B9B9,
+  ));
+
+  /* TAILWIND LIGHT MAPPINGS */
+  --color-lt-layer-100: var(--mat-sys-surface-container-lowest);
+  --color-lt-layer-200: var(--mat-sys-surface-container-low);
+  --color-lt-layer-300: var(--mat-sys-surface-container);
+  --color-lt-layer-400: var(--mat-sys-surface-container-high);
+  --color-lt-txt:       var(--mat-sys-on-surface);
+  --color-lt-txt-muted: var(--mat-sys-on-surface-variant);
+
+  /* TAILWIND DARK MAPPINGS — hardcoded so they don't flip in light mode */
+  --color-dk-layer-100: #0D0505;
+  --color-dk-layer-200: #1A0A0A;
+  --color-dk-layer-300: #2A1212;
+  --color-dk-layer-400: #3D1E1E;
+  --color-dk-txt:       #F5E9E9;
+  --color-dk-txt-muted: #C4A0A0;
+}
+
+/* ─── Dark Theme — Deep Obsidian + Crimson Chrome ───────────────────────── */
+.dark {
+  @include mat.theme-overrides((
+    // Primary — Softened Crimson for dark contrast
+    primary:                  #FFAEAE,
+    on-primary:               #5F0A0A,
+    primary-container:        #7A1F1F,
+    on-primary-container:     #FFDAD9,
+    inverse-primary:          #8E2A2A,
+
+    // Secondary — Rose Slate
+    secondary:                #EFBCBC,
+    on-secondary:             #472828,
+    secondary-container:      #623E3E,
+    on-secondary-container:   #FFDAD9,
+
+    // Background — Deep Crimson-tinted Obsidian
+    background:               #0D0505,
+    on-background:            #F5E9E9,
+    surface:                  #1A0A0A,
+    surface-dim:              #0D0505,
+    surface-container-lowest: #0D0505,
+    surface-container-low:    #2A1212,
+    surface-container:        #3D1E1E,
+    surface-container-high:   #4F2A2A,
+    surface-container-highest:#613535,
+    on-surface:               #F5E9E9,
+
+    surface-tint:             #FFAEAE,
+
+    // Functional
+    error:                    #FFB4AB,
+    outline:                  #9A7070,
+    outline-variant:          #4B3333,
+  ));
+
+  /* TAILWIND DARK MAPPINGS — reactive to M3 dark tokens */
+  --color-dk-layer-100: var(--mat-sys-surface-container-lowest);
+  --color-dk-layer-200: var(--mat-sys-surface-container-low);
+  --color-dk-layer-300: var(--mat-sys-surface-container);
+  --color-dk-layer-400: var(--mat-sys-surface-container-high);
+  --color-dk-txt:       var(--mat-sys-on-surface);
+  --color-dk-txt-muted: var(--mat-sys-on-surface-variant);
+
+  /* TAILWIND LIGHT MAPPINGS — hardcoded so they don't flip in dark mode */
+  --color-lt-layer-100: #ffffff;
+  --color-lt-layer-200: #FFF0EF;
+  --color-lt-layer-300: #FDE3E3;
+  --color-lt-layer-400: #F5D5D5;
+  --color-lt-txt:       #1A0A0A;
+  --color-lt-txt-muted: #6B3A3A;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+:root,
+:host {
+  --mat-sys-bold-font-weight:    600;
+  --mat-sys-medium-font-weight:  500;
+  --mat-sys-regular-font-weight: 400;
+  --mat-sys-light-font-weight:   300;
+
+  @include mat.theme-overrides((
+    bold-weight:    600,
+    medium-weight:  500,
+    regular-weight: 400,
+  ));
+}
+
+/* ─── Elevation ──────────────────────────────────────────────────────────── */
+:root,
+:host {
+  --mat-sys-level1: 0 1px 3px rgba(90, 10, 10, 0.12), 0 1px 2px rgba(90, 10, 10, 0.08);
+  --mat-sys-level2: 0 4px 6px -1px rgba(90, 10, 10, 0.12), 0 2px 4px -1px rgba(90, 10, 10, 0.08);
+  --mat-sys-level3: 0 10px 15px -3px rgba(90, 10, 10, 0.1),  0 4px 6px -2px rgba(90, 10, 10, 0.06);
+  --mat-sys-level4: 0 20px 25px -5px rgba(90, 10, 10, 0.1),  0 10px 10px -5px rgba(90, 10, 10, 0.05);
+  --mat-sys-level5: 0 25px 50px -12px rgba(90, 10, 10, 0.28);
+}
+
+/* ─── Transitions ────────────────────────────────────────────────────────── */
+:root,
+:host {
+  --mat-sys-transition-duration: 200ms;
+  --mat-sys-transition-timing:   cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Accessibility ──────────────────────────────────────────────────────── */
+:root,
+:host {
+  --mat-sys-focus-ring-color: rgba(142, 42, 42, 0.4);
+  --mat-sys-focus-ring-width: 3px;
+}
+
+/* ─── Card overrides ─────────────────────────────────────────────────────── */
+mat-card,
+.mat-mdc-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  transition:
+    transform  var(--mat-sys-transition-duration) var(--mat-sys-transition-timing),
+    box-shadow var(--mat-sys-transition-duration) var(--mat-sys-transition-timing);
+
+  &:hover {
+    transform:    translateY(-2px);
+    box-shadow:   var(--mat-sys-level2);
+    border-color: var(--mat-sys-primary);
+  }
+}

@@ -1,0 +1,120 @@
+<div
+  class="relative flex flex-col gap-6 max-w-sm md:max-w-md w-full bg-lt-layer-200 dark:bg-dk-layer-200 text-lt-txt-muted dark:text-dk-txt-muted p-8 rounded-lg shadow-lg mx-auto mt-5 sm:mt-20"
+>
+  @if (_loading()) {
+    <div
+      class="absolute right-0 bottom-0 w-full h-full bg-lt-layer-200/50 dark:bg-dk-layer-200/50 z-40"
+    >
+      <div class="w-full h-full flex flex-col items-center justify-center">
+        <app-loading-spinner-small />
+      </div>
+    </div>
+  }
+  <div class="flex flex-col items-center justify-start gap-4">
+    <h1
+      class="flex flex-row items-center gap-3 text-2xl font-medium text-lt-txt dark:text-dk-txt mt-2 text-center"
+    >
+      Enter Verification Code
+    </h1>
+    <p class="text-sm text-center">We sent a 6-digit code to your email</p>
+
+    <form [formGroup]="otpFormGroup" (ngSubmit)="verifyOTP()">
+      <div class="flex gap-2 justify-center mb-6">
+        <input
+          #digit1
+          matInput
+          formControlName="digit1"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, digit2)"
+          (keydown)="onKeyDown($event, null, digit1)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+        <input
+          #digit2
+          matInput
+          formControlName="digit2"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, digit3)"
+          (keydown)="onKeyDown($event, digit1, digit2)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+        <input
+          #digit3
+          matInput
+          formControlName="digit3"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, digit4)"
+          (keydown)="onKeyDown($event, digit2, digit3)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+        <input
+          #digit4
+          matInput
+          formControlName="digit4"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, digit5)"
+          (keydown)="onKeyDown($event, digit3, digit4)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+        <input
+          #digit5
+          matInput
+          formControlName="digit5"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, digit6)"
+          (keydown)="onKeyDown($event, digit4, digit5)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+        <input
+          #digit6
+          matInput
+          formControlName="digit6"
+          type="text"
+          maxlength="1"
+          (input)="onDigitInput($event, null)"
+          (keydown)="onKeyDown($event, digit5, digit6)"
+          class="w-12 h-14 text-center text-2xl font-semibold bg-lt-layer-300 dark:bg-dk-layer-300 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent"
+          autocomplete="off"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full group relative px-4 py-2 rounded-xl text-lt-txt dark:text-dk-txt bg-secondary/20 backdrop-blur-xl border border-secondary font-medium text-sm shadow hover:shadow-lg hover:scale-105 transition-all duration-200 overflow-hidden"
+        [disabled]="otpFormGroup.invalid"
+      >
+        Verify Code
+      </button>
+      @if (otpMessage !== "") {
+        <p
+          [ngClass]="{ 'text-red-500': isError, 'text-green-500': !isError }"
+          class="text-center text-xs p-2"
+        >
+          {{ otpMessage }}
+        </p>
+      }
+    </form>
+
+    <div class="flex flex-col items-center gap-2 text-xs sm:text-sm">
+      <p class="text-center">Didn't receive the code?</p>
+      <button
+        type="button"
+        (click)="resendCode()"
+        [disabled]="resendDisabled"
+        class="underline hover:no-underline disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Back to login
+      </button>
+    </div>
+  </div>
+</div>

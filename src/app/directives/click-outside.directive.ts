@@ -1,0 +1,29 @@
+import {
+  Directive,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  inject,
+  Output,
+} from '@angular/core';
+
+@Directive({
+  selector: '[appClickOutside]',
+  standalone: true,
+})
+export class ClickOutsideDirective {
+  @Output() appClickOutside = new EventEmitter<void>();
+  private elementRef = inject(ElementRef);
+
+  @HostListener('document:mousedown', ['$event'])
+  onClick(event: MouseEvent): void {
+    const target = event?.target as HTMLElement;
+    if (!target) {
+      return;
+    }
+    const clickedInside = this.elementRef.nativeElement.contains(target);
+    if (!clickedInside) {
+      this.appClickOutside.emit();
+    }
+  }
+}

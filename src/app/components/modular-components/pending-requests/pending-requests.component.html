@@ -1,0 +1,10 @@
+<div class="card" *ngIf="pendingItems.length > 0">
+  <h3>Pending Sync ({{ pendingItems.length }})</h3>
+  <ul>
+    <li *ngFor="let req of pendingItems">
+      <strong>{{ req.label }}</strong>
+      <small>{{ req.timestamp | date: "shortTime" }}</small>
+      <span class="badge">{{ req.method }}</span>
+    </li>
+  </ul>
+</div>

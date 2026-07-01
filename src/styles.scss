@@ -1,0 +1,192 @@
+@use "@angular/material" as mat; // Material mixins like density, typography, components
+@use "theme";
+// @use 'materials';
+@use "scrollbar";
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@source "../node_modules/standards-components/fesm2022";
+// Google Fonts
+@import "https://fonts.googleapis.com/icon?family=Material+Icons+Round";
+@import url("https://fonts.googleapis.com/css2?family=Rubik&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM Plex Sans&family=Karla&display=swap");
+
+// Global Density (optional, doesn’t override your token colors)
+
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: mat.$violet-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+  @include mat.tooltip-overrides(
+    (
+      container-color: var(--mat-sys-primary),
+      supporting-text-color: var(--mat-sys-on-primary),
+      container-shape: 16px,
+    )
+  );
+  --mat-dialog-container-max-width: 100vw;
+  .dark {
+    @include mat.theme-overrides(
+      (
+        surface-variant: var(--mat-sys-surface-container-lowest),
+      )
+    );
+  }
+}
+:root {
+  color-scheme: light; // Applies consistent density to all components
+}
+
+mat-toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-primary),
+      container-text-color: var(--mat-sys-inverse-on-surface),
+    )
+  );
+  mat-icon {
+    color: var(--mat-sys-on-primary);
+  }
+}
+mat-form-field {
+  .mat-form-field-label {
+    color: var(--mat-sys-inverse-on-surface) !important;
+  }
+  .mat-mdc-form-field-input-control {
+    color: var(--mat-sys-on-background) !important;
+  }
+  input {
+    color: var(--mat-sys-inverse-on-surface) !important;
+  }
+
+  input::placeholder {
+    color: var(--mat-sys-inverse-on-surface) !important;
+    opacity: 1; // Some browsers apply opacity by default
+  }
+}
+@include mat.card-overrides(
+  (
+    elevated-container-color: transparent,
+    elevated-container-elevation: var(--mat-sys-primary-dim),
+  )
+);
+html.dark {
+  color-scheme: dark;
+  // No theme or density overrides here unless you need separate dark density
+}
+html.light {
+  color-scheme: light;
+  // No theme or density overrides here unless you need separate dark density
+}
+// Apply density to a specific zone (optional)
+.the-dense-zone {
+  @include mat.button-density(-1);
+}
+
+.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+  background-color: var(--mat-sys-inverse-on-surface);
+}
+
+.mdc-menu-surface {
+  background-color: var(--mat-sys-inverse-on-surface);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--mat-sys-primary);
+  --color-primary-light: var(--mat-sys-primary-container);
+  --color-primary-dark: var(--mat-sys-on-primary-container);
+
+  /* Secondary / Accent */
+  --color-secondary: var(--mat-sys-secondary);
+  --color-secondary-light: var(--mat-sys-secondary-container);
+  --color-secondary-dark: var(--mat-sys-on-secondary-container);
+
+  /* Surface Layers - Dark */
+  --color-dk-layer-100: var(--mat-sys-surface);
+  --color-dk-layer-200: var(--mat-sys-surface-container-low);
+  --color-dk-layer-300: var(--mat-sys-surface-container);
+  --color-dk-layer-400: var(--mat-sys-surface-container-high);
+
+  /* Surface Layers - Light */
+  --color-lt-layer-100: var(--mat-sys-background);
+  --color-lt-layer-200: var(--mat-sys-surface-container-lowest);
+  --color-lt-layer-300: var(--mat-sys-surface-container-low);
+  --color-lt-layer-400: var(--mat-sys-surface);
+
+  /* Text Colors */
+  --color-dk-txt: var(--mat-sys-on-surface);
+  --color-dk-txt-muted: var(--mat-sys-on-surface-variant);
+  --color-lt-txt: var(--mat-sys-on-background);
+  --color-lt-txt-muted: var(--mat-sys-on-surface-variant);
+
+  /* Feedback / Functional Colors */
+  --color-warning: var(--mat-sys-error);
+  --color-dk-warning-muted: var(--mat-sys-error-container);
+  --color-lt-warning-muted: var(--mat-sys-on-error-container);
+
+  --color-caution: var(--mat-sys-tertiary);
+  --color-dk-caution-muted: var(--mat-sys-tertiary-container);
+  --color-lt-caution-muted: var(--mat-sys-on-tertiary-container);
+
+  --color-success: var(--mat-sys-tertiary);
+  --color-dk-success-muted: var(--mat-sys-tertiary-container);
+  --color-lt-success-muted: var(--mat-sys-on-tertiary-container);
+}
+
+html,
+body {
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  box-sizing: border-box;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none;
+}
+
+.modal-backdrop {
+  background-color: hsla(0, 0%, 10%, 0.75);
+}
+
+.modal-panel {
+  display: fixed;
+  width: 95vw !important;
+  max-width: 1200px !important;
+  height: 90dvh !important;
+  max-height: 90dvh !important;
+}
+
+body.cdk-global-scrollblock {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}

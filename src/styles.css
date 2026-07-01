@@ -1,0 +1,95 @@
+@import "./custom-theme.scss";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--mat-sys-primary);
+  --color-primary-light: var(--mat-sys-primary-container);
+  --color-primary-dark: var(--mat-sys-on-primary-container);
+
+  /* Secondary / Accent */
+  --color-secondary: var(--mat-sys-secondary);
+  --color-secondary-light: var(--mat-sys-secondary-container);
+  --color-secondary-dark: var(--mat-sys-on-secondary-container);
+
+  /* Surface Layers - Dark */
+  --color-dk-layer-100: var(--mat-sys-surface);
+  --color-dk-layer-200: var(--mat-sys-surface-container-low);
+  --color-dk-layer-300: var(--mat-sys-surface-container);
+  --color-dk-layer-400: var(--mat-sys-surface-container-high);
+
+  /* Surface Layers - Light */
+  --color-lt-layer-100: var(--mat-sys-background);
+  --color-lt-layer-200: var(--mat-sys-surface-container-lowest);
+  --color-lt-layer-300: var(--mat-sys-surface-container-low);
+  --color-lt-layer-400: var(--mat-sys-surface);
+
+  /* Text Colors */
+  --color-dk-txt: var(--mat-sys-on-surface);
+  --color-dk-txt-muted: var(--mat-sys-on-surface-variant);
+  --color-lt-txt: var(--mat-sys-on-background);
+  --color-lt-txt-muted: var(--mat-sys-on-surface-variant);
+
+  /* Feedback / Functional Colors */
+  --color-warning: var(--mat-sys-error);
+  --color-dk-warning-muted: var(--mat-sys-error-container);
+  --color-lt-warning-muted: var(--mat-sys-on-error-container);
+
+  --color-caution: var(--mat-sys-tertiary);
+  --color-dk-caution-muted: var(--mat-sys-tertiary-container);
+  --color-lt-caution-muted: var(--mat-sys-on-tertiary-container);
+
+  --color-success: var(--mat-sys-tertiary);
+  --color-dk-success-muted: var(--mat-sys-tertiary-container);
+  --color-lt-success-muted: var(--mat-sys-on-tertiary-container);
+}
+
+html,
+body {
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  box-sizing: border-box;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none;
+}
+
+.modal-backdrop {
+  background-color: hsla(0, 0%, 10%, 0.75);
+}
+
+.modal-panel {
+  display: fixed;
+  width: 95vw !important;
+  max-width: 1200px !important;
+  height: 90dvh !important;
+  max-height: 90dvh !important;
+}
+
+body.cdk-global-scrollblock {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
